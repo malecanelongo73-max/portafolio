@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malek Mendoza · Páginas web en Oaxaca</title>
+<meta name="description" content="Diseño páginas web, apps y piezas de marca. Trabajo de Malek Mendoza, en Oaxaca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Onest:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#15131f;--paper:#fff;--pad:clamp(20px,5vw,76px);--bg:#2a1a41;--fg:#fdf3ff;--ac:#f5bd3d;--acfg:#221433}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 Onest,"Segoe UI",system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{margin:0;font-family:Anybody,"Arial Black",Impact,sans-serif;font-weight:850;line-height:.98;letter-spacing:-.012em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.solo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Portada: una página de la serie corriendo de verdad */
+.portada{background:var(--bg);color:var(--fg);min-height:100svh;display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);transition:background-color .5s,color .5s}
+.portada[data-t=esfera]{--bg:#11353f;--fg:#f4fbf7;--ac:#cf3a3a;--acfg:#fff}
+.portada[data-t=maquina]{--bg:#1c3fd6;--fg:#fff;--ac:#ffc933;--acfg:#1b1746}
+.portada[data-t=galleta]{--bg:#ffd3c7;--fg:#4a2016;--ac:#cf2a40;--acfg:#fff}
+.izq{display:flex;flex-direction:column;padding:clamp(20px,3.4vh,36px) var(--pad) clamp(20px,4vh,44px)}
+.quien{font-weight:700;line-height:1.3}
+.quien span{display:block;font-weight:400}
+.izq h1{font-size:clamp(38px,4.7vw,78px);font-stretch:92%;margin:auto 0 0;padding-top:28px}
+.izq .nota{margin:22px 0 0;max-width:30ch;font-size:clamp(18px,1.4vw,21px)}
+.elige{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:clamp(24px,5vh,52px) 0 auto;padding:0;border:0;max-width:520px}
+.elige button{appearance:none;border:0;padding:0;background:none;color:inherit;font:500 16px/1.25 Onest,sans-serif;text-align:left;cursor:pointer}
+.elige img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 62%;border-radius:50%;margin-bottom:10px;box-shadow:0 0 0 0 var(--ac);transition:box-shadow .25s,transform .25s}
+.elige button:hover img{transform:translateY(-3px)}
+.elige [aria-pressed=true] img{box-shadow:0 0 0 5px var(--bg),0 0 0 10px var(--ac)}
+.escena{position:relative;overflow:hidden;min-height:0}
+.escena img,.escena iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.escena>img{object-fit:cover}
+.escena iframe{opacity:0;transition:opacity .5s}
+.escena iframe.lista{opacity:1}
+.boton{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:12px 26px;border:0;background:var(--ac);color:var(--acfg);font:700 18px/1.2 Onest,sans-serif;text-decoration:none;cursor:pointer}
+.boton:hover{filter:brightness(1.07)}
+.escena .boton{display:none;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap}
+
+.menu{display:flex;flex-wrap:wrap;gap:6px 34px;padding:18px var(--pad);border-bottom:1px solid #15131f22;position:sticky;top:0;background:var(--paper);z-index:5}
+.menu a{text-decoration:none;font-weight:500;padding:8px 0;border-bottom:3px solid transparent}
+.menu a:hover{border-color:var(--ink)}
+section{scroll-margin-top:62px}
+.titulo{padding:clamp(64px,10vw,140px) var(--pad) clamp(32px,5vw,64px)}
+.titulo h2{font-size:clamp(44px,9.2vw,156px);font-stretch:112%}
+
+/* Muro: todas las pantallas de la serie, en cuatro columnas que se mueven distinto */
+.serie{position:relative;height:210vh;background:#0c0a14;color:#fff}
+.fijo{position:sticky;top:0;height:100vh;overflow:hidden}
+.muro{position:absolute;inset:-4vh 0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,.8vw,14px)}
+.col{display:grid;align-content:start;gap:inherit;will-change:transform}
+.col img{width:100%}
+.pie{position:absolute;left:0;right:0;bottom:0;padding:22vh var(--pad) clamp(24px,5vh,48px);background:linear-gradient(#0c0a1400,#0c0a14c9 48%,#0c0a14f2);pointer-events:none}
+.pie h3{font-size:clamp(34px,5.4vw,88px)}
+.pie p{margin-top:14px;max-width:56ch}
+
+/* Apps */
+.apps{display:grid;grid-template-columns:1fr 1fr}
+.app{padding:clamp(48px,7vw,104px) var(--pad) 0;display:grid;grid-template-rows:auto 1fr;gap:clamp(32px,5vw,64px);overflow:hidden}
+.app h3{font-size:clamp(34px,4.6vw,76px)}
+.app p{margin-top:16px;max-width:36ch}
+.app img{width:min(100%,400px);height:clamp(440px,46vw,640px);object-fit:cover;object-position:top;margin:0 auto;border-radius:34px 34px 0 0}
+.retoka{background:#101113;color:#f4f6ee}
+.retoka h3{color:#c8f135}
+.retoka img{box-shadow:0 0 0 8px #2b2d31}
+.ingles{background:#cfe2fb;color:#12305c}
+.ingles img{box-shadow:0 0 0 8px #12305c}
+
+/* PikniK */
+.piknik{--c:clamp(44px,5vw,84px);background-color:#fff;background-image:linear-gradient(90deg,#e2485180 50%,#0000 0),linear-gradient(#e2485180 50%,#0000 0);background-size:var(--c) var(--c);padding:clamp(48px,8vw,120px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
+.piknik>img{box-shadow:0 18px 40px #4a10142e}
+.papel{background:#f5efe2;padding:clamp(24px,3.4vw,52px);color:#2c2622}
+.papel h3{font-size:clamp(34px,4.4vw,70px);color:#c9633a}
+.papel p{margin-top:14px}
+.piezas{display:grid;grid-template-columns:1fr 2.02fr;gap:16px;margin-top:28px;align-items:end}
+
+/* Hilo Terco */
+.hilo{background:#efe5cf;color:#17234a;padding:clamp(56px,8vw,120px) 0 0}
+.hilo header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:end;padding:0 var(--pad) clamp(32px,5vw,64px)}
+.hilo header img{width:min(100%,440px)}
+.pared{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);background:#17234a;gap:1px}
+.pared li{background:#1b1c22;color:#efe5cf;position:relative}
+.pared img{width:100%}
+.pared span{position:absolute;left:0;right:0;bottom:0;padding:10px 14px 12px;font-size:16px;line-height:1.25;background:linear-gradient(#1b1c2200,#1b1c22 55%)}
+
+/* Conceptos */
+.titulo p{margin-top:24px;max-width:52ch}
+.concepto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20.4%);gap:clamp(8px,1vw,16px);margin-bottom:clamp(8px,1vw,16px);background:var(--k)}
+.concepto img{width:100%;height:100%;object-fit:cover;object-position:top}
+.concepto figcaption{grid-column:1/-1;padding:18px var(--pad) 26px;color:var(--kf)}
+figure{margin:0}
+
+.contacto{background:#1c3fd6;color:#fff;padding:clamp(64px,10vw,150px) var(--pad) clamp(40px,6vw,80px)}
+.contacto h2{font-size:clamp(42px,8vw,132px);max-width:12ch}
+.contacto .fila{display:flex;flex-wrap:wrap;gap:14px;margin:clamp(28px,4vw,52px) 0}
+.contacto .boton{--ac:#ffc933;--acfg:#1b1746}
+.contacto .boton+.boton{--ac:#fff}
+.contacto dl{display:flex;flex-wrap:wrap;gap:20px clamp(32px,6vw,96px);margin:0}
+.contacto dt{font-weight:700}
+.contacto dd{margin:0}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0c0a14}
+dialog iframe{width:100%;height:100%;border:0}
+dialog button{position:absolute;left:14px;top:12px;min-height:44px;padding:8px 18px;border:0;background:#fff;color:#15131f;font:700 16px Onest,sans-serif;cursor:pointer}
+
+@media (max-width:820px){
+ .portada{grid-template-columns:1fr;min-height:0}
+ .izq{display:contents}
+ .quien{padding:18px var(--pad) 0}
+ .izq h1{order:1;font-size:clamp(35px,10.4vw,64px);margin:0;padding:22px var(--pad) 0}
+ .izq .nota{order:2;padding:0 var(--pad);margin:12px 0 0;max-width:none}
+ .escena{order:3;height:min(118vw,58svh);margin:20px var(--pad) 0}
+ .escena .boton{display:inline-flex}
+ .elige{order:4;margin:22px var(--pad) 32px;max-width:none}
+ .menu{position:static;gap:0 26px}
+ .serie{height:170vh}
+ .muro{grid-template-columns:repeat(4,43vw);left:-36vw}
+ .apps,.piknik,.hilo header{grid-template-columns:1fr}
+ .app img{height:460px;width:min(86%,340px)}
+ .pared{grid-template-columns:repeat(2,1fr)}
+ .pared li:last-child{grid-column:1/-1}
+ .pared li:last-child img{width:64%;margin:auto}
+ .concepto{grid-template-columns:1fr}
+ .concepto img:first-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="portada" id="portada" data-t="tren">
+  <div class="izq">
+    <p class="quien">Malek Mendoza<span>Páginas web en Oaxaca</span></p>
+    <h1>Diseño páginas web, apps y piezas de marca.</h1>
+    <p class="nota" id="nota">Esta página navideña es mía y funciona aquí mismo. Toca el boleto.</p>
+    <div class="elige" role="group" aria-label="Elige una página de la serie">
+      <button type="button" data-p="tren" aria-pressed="true"><img src="img/nav-tren-cel-2b.webp" width="520" height="1125" alt="">Tren de Nochebuena</button>
+      <button type="button" data-p="esfera" aria-pressed="false"><img src="img/nav-esfera-cel-1b.webp" width="520" height="1125" alt="">Esfera de nieve</button>
+      <button type="button" data-p="maquina" aria-pressed="false"><img src="img/nav-maquina-cel-1.webp" width="520" height="1125" alt="">Máquina de premios</button>
+      <button type="button" data-p="galleta" aria-pressed="false"><img src="img/nav-galleta-cel-2.webp" width="520" height="1125" alt="">Galleta de jengibre</button>
+    </div>
+  </div>
+  <div class="escena" id="escena">
+    <img id="quieta" src="img/nav-tren-pc.webp" width="1280" height="800" alt="Página navideña del tren de Nochebuena">
+    <button type="button" class="boton" id="jugar">Jugar en grande</button>
+  </div>
+</div>
+
+<nav class="menu" aria-label="Secciones">
+  <a href="#paginas">Páginas y apps</a><a href="#marca">Diseño y marca</a><a href="#conceptos">Conceptos</a><a href="#contacto">Contacto</a>
+</nav>
+
+<main>
+<section id="paginas">
+  <div class="titulo"><h2>Páginas y apps que he hecho</h2></div>
+
+  <div class="serie" id="serie">
+    <div class="fijo">
+      <div class="muro" aria-hidden="true">
+        <div class="col"><img src="img/nav-tren-cel-1.webp" width="520" height="1125" alt="" decoding="async"><img src="img/nav-tren-cel-2.webp" width="520" height="1125" alt="" decoding="async"><img src="img/nav-tren-cel-2b.webp" width="520" height="1125" alt="" decoding="async"><img src="img/nav-tren-cel-4.webp" width="520" height="1125" alt="" decoding="async"></div>
+        <div class="col"><img src="img/nav-esfera-cel-1b.webp" width="520" height="1125" alt="" decoding="async"><img src="img/nav-esfera-cel-2b.webp" width="520" height="1125" alt="" decoding="async"><img src="img/nav-esfera-cel-3.webp" width="520" height="1125" alt="" decoding="async"><img src="img/nav-esfera-cel-4.webp" width="520" height="1125" alt="" decoding="async"></div>
+        <div class="col"><img src="img/nav-maquina-cel-1b.webp" width="520" height="1125" alt="" decoding="async"><img src="img/nav-maquina-cel-2.webp" width="520" height="1125" alt="" decoding="async"><img src="img/nav-maquina-cel-3.webp" width="520" height="1125" alt="" decoding="async"><img src="img/nav-maquina-cel-4.webp" width="520" height="1125" alt="" decoding="async"></div>
+        <div class="col"><img src="img/nav-galleta-cel-1b.webp" width="520" height="1125" alt="" decoding="async"><img src="img/nav-galleta-cel-2.webp" width="520" height="1125" alt="" decoding="async"><img src="img/nav-galleta-cel-3.webp" width="520" height="1125" alt="" decoding="async"><img src="img/nav-galleta-cel-4.webp" width="520" height="1125" alt="" decoding="async"></div>
+      </div>
+      <div class="pie">
+        <h3>Páginas navideñas para jugar</h3>
+        <p>Cada una tiene su propia historia y sus propios colores. Se perfora un boleto, se agita una esfera, se saca un premio o se decora una galleta, y al final aparece un mensaje. Los textos que ves son de ejemplo.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="apps">
+    <article class="app retoka"><div><h3>Retoka</h3><p>Mi app para editar fotos: retocar, quitar el fondo, desenfocar caras y hacer collages. La sigo desarrollando.</p></div><img src="img/retoka.webp" width="700" height="1515" alt="Pantalla de inicio de Retoka, con herramientas de edición sobre fondo negro" loading="lazy"></article>
+    <article class="app ingles"><div><h3>Inglés en iPhone</h3><p>App para estudiar inglés que reparte el trabajo por día y guarda el avance. Aquí se ve solo la interfaz, con textos de ejemplo.</p></div><img src="img/ingles-hoy.webp" width="700" height="1515" alt="Pantalla del día de la app de inglés, con el avance y las lecciones pendientes" loading="lazy"></article>
+  </div>
+</section>
+
+<section id="marca">
+  <div class="titulo"><h2>Diseño y marca</h2></div>
+  <div class="piknik">
+    <img src="img/piknik-cartel.webp" width="1300" height="1683" alt="Cartel de PikniK: renta de sets temáticos para picnic" loading="lazy">
+    <div class="papel">
+      <h3>PikniK</h3>
+      <p>Logo, cartel, tríptico y presentación para una idea de renta de picnics. Proyecto universitario en equipo.</p>
+      <div class="piezas"><img src="img/piknik-triptico.webp" width="900" height="2016" alt="Portada del tríptico de PikniK" loading="lazy"><div><img src="img/piknik-set.webp" width="1400" height="788" alt="Lámina de la presentación con el set armado" loading="lazy"><img src="img/piknik-planes.webp" width="1400" height="788" alt="Lámina de la presentación con los dos planes" loading="lazy" style="margin-top:16px"></div></div>
+    </div>
+  </div>
+
+  <div class="hilo">
+    <header><img src="img/hilo-logo.svg" alt="Hilo Terco" loading="lazy"><p>Marca de playeras con 25 diseños a dos tintas, casi todos con un hilo que se sale del dibujo. Las playeras de abajo son simulaciones.</p></header>
+    <ul class="pared" id="pared"></ul>
+  </div>
+</section>
+
+<section id="conceptos">
+  <div class="titulo"><h2>Conceptos</h2><p>Ideas mías para tipos de negocio que hay en Oaxaca. No son encargos ni páginas oficiales de nadie.</p></div>
+  <figure class="concepto" style="--k:#16203a;--kf:#f7efe0"><img src="img/con-patio-pc.webp" width="1500" height="843" alt="Concepto para un hotel con patio, en computadora" loading="lazy"><img src="img/con-patio-cel.webp" width="640" height="1385" alt="El mismo concepto en celular" loading="lazy"><figcaption>Hotel con patio. Un control cambia la luz de la portada según la hora, y los cuartos se eligen en el plano de la casa.</figcaption></figure>
+  <figure class="concepto" style="--k:#ffc21a;--kf:#1b0f33"><img src="img/con-playa-pc.webp" width="1500" height="843" alt="Concepto para un hotel de playa, en computadora" loading="lazy"><img src="img/con-playa-cel.webp" width="640" height="1385" alt="El mismo concepto en celular" loading="lazy"><figcaption>Hotel de playa. Dices cuántos van y la lista deja solo los cuartos donde caben.</figcaption></figure>
+  <figure class="concepto" style="--k:#0f2e26;--kf:#eef2e6"><img src="img/con-sierra-pc.webp" width="1500" height="843" alt="Concepto para recorridos en bici, en computadora" loading="lazy"><img src="img/con-sierra-cel.webp" width="640" height="1385" alt="El mismo concepto en celular" loading="lazy"><figcaption>Recorridos en bici. Eliges una ruta y arrastras el perfil del terreno para recorrerla en el mapa.</figcaption></figure>
+</section>
+
+<section class="contacto" id="contacto">
+  <h2>¿Le echamos un ojo a tu página?</h2>
+  <div class="fila"><a class="boton" href="https://wa.me/529512918699?text=Hola%20Malek%2C%20vi%20tu%20portafolio%20y%20quiero%20preguntarte%20por%20mi%20p%C3%A1gina.">Escribir por WhatsApp</a><a class="boton" href="mailto:malekmendoza729@gmail.com">Mandar un correo</a></div>
+  <dl>
+    <div><dt>WhatsApp</dt><dd>951 291 8699</dd></div>
+    <div><dt>Correo</dt><dd>malekmendoza729@gmail.com</dd></div>
+    <div><dt>Horario</dt><dd>Lunes a viernes de 9:00 a 18:00<br>Sábados de 10:00 a 14:00</dd></div>
+    <div><dt>Llamadas y visitas</dt><dd>Con cita</dd></div>
+  </dl>
+</section>
+</main>
+
+<dialog id="grande" aria-label="Página navideña en grande"><button type="button" id="cerrar">Cerrar</button></dialog>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),portada=$('#portada'),escena=$('#escena'),quieta=$('#quieta'),nota=$('#nota'),grande=$('#grande');
+const P={
+ tren:['Tren de Nochebuena','Toca el boleto.'],
+ esfera:['Esfera de nieve','Toca la esfera tres veces.'],
+ maquina:['Máquina de premios','Baja la garra.'],
+ galleta:['Galleta de jengibre','Decora la galleta.']};
+const chica=matchMedia('(max-width:820px)'),calma=matchMedia('(prefers-reduced-motion:reduce)');
+let actual='tren';
+const marco=k=>{const f=document.createElement('iframe');f.src='navidad/'+k+'.html';f.title='Página navideña: '+P[k][0];return f};
+function vivo(){
+ escena.querySelectorAll('iframe').forEach(f=>f.remove());
+ if(chica.matches)return;
+ const f=marco(actual);f.onload=()=>f.classList.add('lista');escena.append(f);
+}
+function elegir(k){
+ actual=k;portada.dataset.t=k;
+ document.querySelectorAll('.elige button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));
+ quieta.src='img/nav-'+k+'-'+(chica.matches?{tren:'cel-2b',esfera:'cel-1b',maquina:'cel-1',galleta:'cel-2'}[k]:'pc')+'.webp';
+ quieta.alt='Página navideña: '+P[k][0];
+ nota.textContent='Esta página navideña es mía y funciona aquí mismo. '+P[k][1];
+ vivo();
+}
+document.querySelectorAll('.elige button').forEach(b=>b.onclick=()=>elegir(b.dataset.p));
+chica.addEventListener('change',()=>elegir(actual));
+$('#jugar').onclick=()=>{grande.append(marco(actual));grande.showModal()};
+$('#cerrar').onclick=()=>grande.close();
+grande.addEventListener('close',()=>grande.querySelectorAll('iframe').forEach(f=>f.remove()));
+addEventListener('load',()=>elegir('tren'));
+
+const D=['Un martes normal','Siesta por partes','Cómo sentarse','Funciona. No tocar.','Cuenta del lunes','Disfraz','Manada','Lado B','Se fue la hebra','Nadie se dio cuenta','Deportes de diario','Carril 4','Serie de una','En reposo','Levantamiento de lunes','Alto rendimiento','El que sí volvió','Sigue viva','Glorieta','7:00. Otra vez.','Esto es un husky','Visitantes: 0','Tercer lugar','Cinco kilómetros','Nado libre'];
+$('#pared').innerHTML=D.map((n,i)=>`<li><img src="img/hilo/${String(i+1).padStart(2,'0')}.webp" width="474" height="561" alt="Playera con el diseño ${n}" loading="lazy"><span>${n}</span></li>`).join('');
+
+const serie=$('#serie'),cols=[...document.querySelectorAll('.col')];let pide=0;
+function mover(){
+ pide=0;const r=serie.getBoundingClientRect(),v=innerHeight;if(r.top>v||r.bottom<0)return;
+ const a=calma.matches?.5:Math.min(1,Math.max(0,-r.top/(r.height-v)));
+ cols.forEach((c,i)=>{const sobra=Math.max(0,c.offsetHeight-v*1.08);c.style.transform=`translate3d(0,${-sobra*(i%2?1-a:a)*(i>1?.86:1)}px,0)`});
+}
+addEventListener('scroll',()=>{pide||(pide=requestAnimationFrame(mover))},{passive:true});addEventListener('resize',mover);mover();
+})();
+</script>
+</body>
+</html>
