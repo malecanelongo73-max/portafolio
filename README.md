@@ -14,18 +14,23 @@ Portafolio de Malek Mendoza: diseño y desarrollo web para negocios, desde Oaxac
 | Proyectos | `fuente/src/data/proyectos.ts` |
 | Servicios, beneficios y forma de trabajo | `fuente/src/data/servicios.ts` |
 | Teléfono, correo, horario y mensajes de WhatsApp | `fuente/src/data/sitio.ts` |
-| Colores y letras | `fuente/src/styles/global.css` |
+| Colores | `fuente/src/styles/global.css` |
+| Letra de los títulos | `fuente/herramientas/letra.mjs` |
 
 ## Agregar un proyecto
 
 1. Crea una carpeta en `fuente/src/img/`, por ejemplo `fuente/src/img/cafeteria/`, y pon ahí las imágenes en JPG, PNG o WebP. El sitio las reduce solo.
 2. Abre `fuente/src/data/proyectos.ts`, copia un bloque de `proyectos` y cambia sus textos. Las imágenes se escriben sin extensión: `cafeteria/pc-portada`.
 
-La portada pide una captura de computadora (`pc`, 1800 × 1125) y una de celular (`cel`, 780 × 1688). Si es una app, usa `app` con una sola captura de celular, y pon en la misma carpeta una imagen `compartir` de 1200 × 630 para la vista previa de WhatsApp. Si son piezas impresas, usa `piezas` con una o dos imágenes. Todas salen en el mismo marco, así que no hace falta preparar fondos ni maquetas.
+La portada pide una captura de computadora (`pc`, 1800 × 1125) y una de celular (`cel`, 780 × 1688). Si es una app, usa `app` con una sola captura de celular, y pon en la misma carpeta una imagen `compartir` de 1200 × 630 para la vista previa de WhatsApp. Si son piezas impresas, usa `piezas` con una o dos imágenes. Todas se acomodan igual, así que no hace falta preparar fondos ni maquetas. El color del bloque se elige en `color`: rosa, choco, borgona, arena o vino.
 
 Los proyectos aparecen en el orden del archivo, y el primero sale más grande. La página del proyecto, el botón de siguiente, el mapa del sitio y la vista previa de WhatsApp se crean solos. Si falta una imagen, la compilación se detiene y dice cuál.
 
-Conviene no pasar de siete. Para meter uno nuevo, saca otro.
+Conviene no pasar de cinco o seis. Para meter uno nuevo, saca otro.
+
+## La letra
+
+Los títulos usan una letra propia, dibujada a partir del logotipo. Solo tiene mayúsculas, acentos, números y signos básicos. Para cambiar una letra, edita `herramientas/letra.mjs` y corre `node herramientas/letra.mjs` desde `fuente/`.
 
 ## Ver y publicar
 
@@ -50,4 +55,4 @@ GitHub tarda uno o dos minutos en mostrar el cambio. La dirección no cambia mie
 ## Reglas de contenido
 
 - No se inventan clientes, testimonios ni resultados.
-- Una propuesta sin contratar se marca como "Propuesta conceptual" y va sin nombre, logotipo, fotos ni precios del negocio.
+- Un ejemplo sin contratar se marca como "Página de ejemplo" y va sin nombre, logotipo, fotos ni precios del negocio.

@@ -9,7 +9,7 @@ export interface Servicio {
 }
 
 export const servicios: Servicio[] = [
-  { nombre: 'Páginas web', texto: 'Diseño, rediseño y arreglos, para celular y computadora.', ejemplo: { proyecto: 'hotel-con-patio', nombre: 'Hotel con patio' } },
+  { nombre: 'Páginas web', texto: 'Diseño, rediseño y arreglos, para celular y computadora.', ejemplo: { proyecto: 'recorridos-en-bici', nombre: 'Rueda la Sierra' } },
   { nombre: 'Menús y catálogos digitales', texto: 'Tus productos y precios en el celular de tus clientes.', ejemplo: { proyecto: 'hilo-terco', nombre: 'Hilo Terco' } },
   { nombre: 'Diseño gráfico', texto: 'Logotipos, carteles, trípticos y etiquetas.', ejemplo: { proyecto: 'piknik', nombre: 'PikniK' } },
   { nombre: 'Publicidad para redes', texto: 'Publicaciones, historias y anuncios con la imagen de tu negocio.' },

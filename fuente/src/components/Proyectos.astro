@@ -4,31 +4,41 @@ import { proyectos } from '../data/proyectos';
 import { ruta } from '../data/sitio';
 ---
 <section class="proyectos papel f-crema" id="proyectos" aria-labelledby="t-proyectos">
-  <div class="cabeza"><h2 id="t-proyectos">Proyectos</h2><p>Una selección. Toca uno para verlo por dentro.</p></div>
+  <h2 id="t-proyectos">Proyectos</h2>
   <ul>
     {proyectos.map((p, i) => (
       <li>
-        <a href={ruta(`/proyectos/${p.slug}/`)} data-ver>
-          <Montaje portada={p.portada} ancho={i === 0} decorativo urgente={i === 0 && 'luego'} sizes={i === 0 ? '(max-width:760px) 72vw, 56vw' : '(max-width:760px) 72vw, 34vw'} />
-          <span class="pie"><b>{p.nombre}</b><span>{p.categoria}</span><em>{p.tipo}</em></span>
+        <a class={`k-${p.color}`} href={ruta(`/proyectos/${p.slug}/`)} data-ver>
+          <span class="pie"><b>{p.nombre}</b><span>{p.categoria}<br />{p.tipo}</span></span>
+          <Montaje portada={p.portada} decorativo urgente={i === 0 && 'luego'} sizes={i === 0 ? '(max-width:760px) 72vw, 50vw' : '(max-width:760px) 72vw, 38vw'} />
         </a>
       </li>
     ))}
   </ul>
 </section>
 <style>
-  .proyectos{z-index:4;padding:clamp(56px,9vh,110px) var(--margen) clamp(88px,15vh,180px)}
-  .cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:clamp(30px,4.4vw,68px)}
-  .cabeza h2{color:var(--vino)}
-  .cabeza p{max-width:28ch}
-  ul{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,84px) clamp(20px,3vw,52px)}
+  .proyectos{padding:clamp(92px,12vh,124px) var(--margen) clamp(90px,14vh,170px)}
+  h2{color:var(--vino);margin-bottom:clamp(20px,2.6vw,44px)}
+  ul{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.7vw,30px)}
+  li{display:grid}
+  a{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-radius:clamp(26px,3.2vw,60px);background:var(--f);color:var(--t);text-decoration:none;isolation:isolate}
+  .pie{position:relative;z-index:1;display:block;padding:clamp(26px,2.9vw,54px) clamp(24px,2.9vw,54px) 0}
+  .pie b{display:block;font:400 clamp(2.7rem,5vw,5.6rem)/.96 var(--titulo);max-width:7em}
+  .pie>span{display:block;margin-top:.75em;font-weight:500;font-size:clamp(17px,1.2vw,20px);line-height:1.4}
+  a :global(.montaje){width:100%;aspect-ratio:16/11}
+  a :global(.equipo){transition:scale .9s var(--salida),translate .9s var(--salida)}
+  /* Las apps se asoman desde abajo */
+  a :global(.montaje.app){place-items:start center}
+  a :global(.equipo .celular.sola){--w:calc(var(--u)*60);margin-top:calc(var(--u)*9)}
+
+  /* El primero va a lo ancho, con el nombre a un lado */
   li:first-child{grid-column:1/-1}
-  a{display:block;text-decoration:none}
-  a :global(.equipo){transition:transform .8s var(--salida)}
-  .pie{display:grid;grid-template-columns:1fr auto;gap:2px 20px;align-items:baseline;margin-top:18px;font:500 17px/1.35 var(--etiqueta)}
-  .pie b{font:800 clamp(1.5rem,2.2vw,2.5rem)/1.05 var(--titulo);letter-spacing:-.02em;color:var(--vino)}
-  .pie>span{grid-row:2}
-  .pie em{grid-column:2;grid-row:2;font:400 16px/1.35 var(--maquina);text-align:right}
-  @media (hover:hover){a:hover :global(.equipo){transform:scale(1.03)}a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}}
-  @media (max-width:760px){ul{grid-template-columns:1fr}.pie{grid-template-columns:1fr;margin-top:14px}.pie em{grid-column:1;grid-row:3;text-align:left}}
+  @media (min-width:761px){
+    li:first-child a{flex-direction:row;align-items:stretch}
+    li:first-child .pie{flex:0 0 34%;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:clamp(26px,2.9vw,54px)}
+    li:first-child b{font-size:clamp(3.4rem,8.6vw,10rem);line-height:.92}
+    li:first-child :global(.montaje){aspect-ratio:1.42/1}
+  }
+  @media (hover:hover){a:hover :global(.equipo){scale:1.035;translate:0 -1%}a:hover :global(.flor){rotate:36deg}}
+  @media (max-width:760px){ul{grid-template-columns:1fr}.pie b{font-size:clamp(2.7rem,13.4vw,4.6rem)}a :global(.montaje){aspect-ratio:1/.92}}
 </style>

@@ -1,13 +1,12 @@
 ---
 import Palabras from './Palabras.astro';
 ---
-<section class="presentacion papel f-crema" aria-label="Qué es MALDINOVAA">
-  <p class="dicho" data-dicho>
-    <Palabras texto="MALDINOVAA es el espacio donde las ideas toman forma." />{' '}
-    <Palabras texto="Diseño, contenido y experiencias digitales para negocios que quieren destacar." />
-  </p>
+<section class="presentacion onda papel f-crema" aria-labelledby="t-idea">
+  <h2 id="t-idea" data-dicho><Palabras texto="Ideas que se convierten en marcas" /></h2>
+  <p>MALDINOVAA es el espacio donde las ideas toman forma. Diseño, contenido y experiencias digitales para negocios que quieren destacar.</p>
 </section>
 <style>
-  .presentacion{z-index:4;padding:clamp(104px,18vh,210px) var(--margen) clamp(72px,12vh,140px)}
-  .dicho{position:relative;max-width:21em;margin:auto;text-align:center;font:400 clamp(1.62rem,4.5vw,5.1rem)/1.16 var(--maquina);text-transform:uppercase;letter-spacing:-.035em}
+  .presentacion{padding:clamp(72px,13vh,150px) var(--margen) clamp(16px,3vh,36px);text-align:center;display:grid;justify-items:center}
+  h2{max-width:8.4em;font-size:clamp(2.9rem,8.4vw,9rem);line-height:1;color:var(--vino)}
+  p{max-width:32em;margin-top:1.3em;font-size:clamp(1.15rem,1.75vw,1.75rem);line-height:1.45}
 </style>

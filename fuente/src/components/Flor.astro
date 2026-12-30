@@ -1,0 +1,9 @@
+---
+/** Flores una dentro de otra. Es la figura que se repite en todo el sitio. */
+import { flor } from '../data/flor';
+interface Props { /** Colores, de afuera hacia adentro. */ anillos: string[]; paso?: number; petalos?: number; class?: string }
+const { anillos, paso = 16, petalos = 10 } = Astro.props;
+---
+<svg class:list={['flor', Astro.props.class]} viewBox="-100 -100 200 200" aria-hidden="true">
+  {anillos.map((c, i) => <path d={flor(petalos, 93 - i * paso)} fill={c} />)}
+</svg>

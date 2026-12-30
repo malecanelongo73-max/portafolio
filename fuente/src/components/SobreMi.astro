@@ -1,31 +1,27 @@
 ---
-import Personaje from './Personaje.astro';
 import { pasos } from '../data/servicios';
 ---
-<section class="sobre papel f-vino" id="sobre-mi" aria-labelledby="t-sobre">
+<section class="sobre onda papel f-vino" id="sobre-mi" aria-labelledby="t-sobre">
   <div class="yo">
-    <div class="figura" data-figura><Personaje relleno="var(--rosa)" /></div>
+    <h2 id="t-sobre">Soy Malek Mendoza</h2>
     <div>
-      <h2 id="t-sobre">Soy Malek Mendoza</h2>
       <p>Diseño páginas web, apps y piezas de marca desde Oaxaca. MALDINOVAA es mi estudio y lo llevo yo: con quien hablas el primer día es con quien hace tu página.</p>
       <p>Me gusta que una página tenga una idea propia, una que alguien recuerde al cerrar el celular, y que de todos modos cargue rápido y se entienda a la primera.</p>
     </div>
   </div>
-  <h3 class="como">Cómo trabajo</h3>
+  <h3>Cómo trabajo</h3>
   <ol>{pasos.map((p) => <li><b>{p.titulo}</b><span>{p.texto}</span></li>)}</ol>
 </section>
 <style>
-  .sobre{z-index:4;padding:clamp(88px,15vh,190px) var(--margen)}
-  .yo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,7vw,130px);align-items:center}
-  .figura{color:var(--choco)}
-  .figura :global(svg){width:100%;max-width:520px;margin:auto;overflow:visible}
-  .figura :global(.destellos){color:var(--rosa)}
-  h2{color:var(--rosa);font-size:clamp(2.7rem,6vw,6.6rem)}
-  .yo p{max-width:44ch;font-size:clamp(18px,1.5vw,25px);line-height:1.5;margin-top:1.1em}
-  .como{font-size:clamp(1.7rem,2.7vw,3rem);margin-top:clamp(64px,9vw,140px)}
-  ol{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,52px);margin-top:clamp(20px,2vw,34px);border-top:2px solid var(--rosa);padding-top:clamp(18px,2vw,30px)}
-  li b{display:block;font:600 clamp(18px,1.4vw,24px)/1.25 var(--etiqueta);color:var(--rosa);margin-bottom:.5em}
+  .sobre{padding:clamp(88px,15vh,190px) var(--margen) clamp(100px,16vh,190px)}
+  .yo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,6vw,110px);align-items:end}
+  h2{color:var(--rosa);font-size:clamp(3.4rem,10vw,11rem);line-height:.94}
+  .yo p{max-width:40ch;font-size:clamp(18px,1.4vw,24px);line-height:1.5}
+  .yo p+p{margin-top:1em}
+  h3{font-size:clamp(1.9rem,3.2vw,3.4rem);color:var(--rosa);margin-top:clamp(64px,9vw,140px)}
+  ol{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,52px);margin-top:clamp(20px,2vw,34px);border-top:3px solid var(--rosa);padding-top:clamp(18px,2vw,30px)}
+  li b{display:block;font:700 clamp(18px,1.4vw,24px)/1.25 var(--texto);margin-bottom:.5em}
   li span{display:block;font-size:17px;line-height:1.5}
-  @media (max-width:900px){.yo{grid-template-columns:1fr}.figura :global(svg){max-width:300px;margin:0}ol{grid-template-columns:1fr 1fr}}
+  @media (max-width:900px){.yo{grid-template-columns:1fr}ol{grid-template-columns:1fr 1fr}}
   @media (max-width:520px){ol{grid-template-columns:1fr;gap:26px}}
 </style>

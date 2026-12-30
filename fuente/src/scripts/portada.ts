@@ -1,71 +1,63 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-/** Celulares que pasan despacio a los lados del texto. Al bajar, el texto cambia por la frase. */
-export function portada({ quieto, enPausa }: { quieto: boolean; enPausa: () => boolean }) {
-  const s = document.querySelector<HTMLElement>('.portada');
-  if (!s) return;
-  if (quieto) {
-    // Sin movimiento solo hace falta saber dónde empieza el texto
-    const tope = () => s.querySelector<HTMLElement>('.escena')!.style.setProperty('--tope', `${s.querySelector<HTMLElement>('.mensaje')!.offsetTop}px`);
-    tope();
-    document.fonts?.ready.then(tope);
-    addEventListener('resize', tope);
-    return;
-  }
-  gsap.registerPlugin(ScrollTrigger);
-  const escena = s.querySelector<HTMLElement>('.escena')!;
-  const cartas = [...s.querySelectorAll<HTMLElement>('.carta')];
-  const n = cartas.length, mensaje = s.querySelector<HTMLElement>('.mensaje')!;
-  document.documentElement.classList.add('helice-lista');
-
-  let W = 0, H = 0, w = 0, chica = false, lado = 0, paso = 0, avance = 0, dentro = true, mx = 0, sx = 0;
-  const medir = () => {
-    W = escena.clientWidth; H = escena.clientHeight; chica = W <= 760; w = cartas[0]!.offsetWidth;
-    // Medio ancho del texto más ancho: los celulares nunca pasan de ahí, aunque se salgan de la pantalla
-    const r = document.createRange();
-    let texto = 0;
-    for (const e of mensaje.children) {
-      r.selectNodeContents(e);
-      for (const q of r.getClientRects()) texto = Math.max(texto, Math.abs(q.left - W / 2), Math.abs(q.right - W / 2));
+/** Separa un título en letras sin perder el espacio entre cada par (al separarlas, el navegador lo olvida). */
+function letras(e: HTMLElement) {
+  const texto = e.textContent!.trim(), nodo = e.firstChild!, em = parseFloat(getComputedStyle(e).fontSize), r = document.createRange();
+  const x = [...texto].map((_, i) => { r.setStart(nodo, i); r.setEnd(nodo, i + 1); return r.getBoundingClientRect(); });
+  e.setAttribute('aria-label', texto);
+  e.textContent = '';
+  const todas: HTMLElement[] = [];
+  let i = 0;
+  for (const p of texto.split(' ')) {
+    const palabra = document.createElement('span');
+    palabra.className = 'p';
+    palabra.setAttribute('aria-hidden', 'true');
+    let previa: DOMRect | undefined;
+    for (const c of p) {
+      const l = document.createElement('span'), q = x[i++]!;
+      l.className = 'l';
+      l.textContent = c;
+      palabra.append(l);
+      l.dataset.x = previa ? String((q.left - previa.left) / em) : '';
+      previa = q;
+      todas.push(l);
     }
-    lado = Math.max(Math.min(W * 0.405, W / 2 - w * 0.62), texto + w * 0.68 + 16);
-    // En celular la fila termina donde empieza el texto
-    escena.style.setProperty('--tope', `${mensaje.offsetTop}px`);
-  };
-  medir();
-  document.fonts?.ready.then(medir);
-  addEventListener('resize', medir);
-  escena.addEventListener('pointermove', (e) => { mx = e.clientX / W - 0.5; });
+    e.append(palabra, ' ');
+    i++;
+  }
+  // Ancho real de cada letra suelta contra el que tenía junta
+  const anchos = todas.map((l) => l.getBoundingClientRect().width / em);
+  todas.forEach((l, k) => { if (l.dataset.x) l.style.marginLeft = `${(Number(l.dataset.x) - anchos[k - 1]!).toFixed(4)}em`; delete l.dataset.x; });
+  return todas;
+}
 
-  const vuelta = (v: number) => ((v % 1) + 1) % 1;
-  const pinta = () => {
-    cartas.forEach((c, i) => {
-      if (chica) {
-        // Una sola fila arriba del texto, que corre despacio de lado
-        const x = (vuelta(i / n + paso + avance * 0.25) - 0.5) * n * w * 1.16;
-        c.style.transform = `translate3d(${x.toFixed(1)}px,${(84 + w * 1.08 - H / 2).toFixed(1)}px,0)`;
-        return;
-      }
-      // Dos columnas, una sube y la otra baja; el centro queda libre para el texto
-      const der = i % 2, sentido = der ? 1 : -1, enFila = n / 2;
-      const v = vuelta(Math.floor(i / 2) / enFila + der * 0.18 + 0.1 + sentido * (paso + avance * 0.3));
-      const x = sentido * lado + sx * Math.min(26, W * 0.012), y = (v - 0.5) * enFila * w * 2.65;
-      c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${sentido * (3 + (i % 3))}deg)`;
-    });
-  };
-  pinta();
-  gsap.ticker.add((_t, dt) => {
-    if (!dentro) return;
-    if (!enPausa()) paso += dt * (chica ? 0.000022 : 0.000012);
-    sx += (mx - sx) * 0.05;
-    pinta();
+/** El título se estira al pasar el ratón, la flor gira al bajar y el personaje voltea a verte. */
+export function portada({ quieto, raton }: { quieto: boolean; raton: boolean }) {
+  const s = document.querySelector<HTMLElement>('.portada');
+  if (!s || quieto) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const h1 = s.querySelector<HTMLElement>('[data-letras]')!, gira = s.querySelector('[data-gira]')!, quien = s.querySelector('[data-quien]')!;
+  const espera = document.documentElement.classList.contains('con-intro') ? 1.45 : 0.05;
+
+  gsap.fromTo(gira, { scale: 0.55, rotate: -60 }, { scale: 1, rotate: 0, duration: 1.5, ease: 'expo.out', delay: espera });
+  gsap.from(quien, { yPercent: 42, rotate: -10, duration: 1.2, ease: 'back.out(1.5)', delay: espera + 0.12 });
+  gsap.to(gira.firstElementChild, { rotate: 72, transformOrigin: '50% 50%', ease: 'none', scrollTrigger: { trigger: s, start: 'top top', end: 'bottom top', scrub: 0.6 } });
+
+  document.fonts.load('40px Maldinovaa').then(() => {
+    const ls = letras(h1);
+    gsap.from(ls, { scaleY: 0.25, duration: 1, ease: 'elastic.out(1,.62)', stagger: { each: 0.018, from: 'center' }, delay: Math.max(0, espera - performance.now() / 1000 + 0.1) });
+    if (!raton) return;
+    const alto = ls.map((l) => gsap.quickTo(l, 'scaleY', { duration: 0.45, ease: 'power3' }));
+    h1.addEventListener('pointermove', (e) => ls.forEach((l, k) => {
+      const q = l.getBoundingClientRect(), dx = (e.clientX - q.left - q.width / 2) / (q.width * 1.7), otra = e.clientY < q.top || e.clientY > q.bottom;
+      alto[k]!(1 + (otra ? 0 : 0.3 * Math.exp(-dx * dx)));
+    }));
+    h1.addEventListener('pointerleave', () => alto.forEach((f) => f(1)));
   });
-  ScrollTrigger.create({ trigger: s, start: 'top bottom', end: 'bottom top', onToggle: (t) => (dentro = t.isActive) });
 
-  const tl = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top top', end: 'bottom bottom', scrub: 0.5, onUpdate: (t) => (avance = t.progress) } });
-  tl.to(s.querySelector('.mensaje'), { yPercent: -28, autoAlpha: 0, duration: 0.28, ease: 'power1.in' }, 0.03)
-    .set(s.querySelector('.frase'), { autoAlpha: 1 }, 0.3)
-    .from(s.querySelectorAll('.frase .palabra'), { opacity: 0, yPercent: 60, stagger: 0.045, duration: 0.09, ease: 'power2.out' }, 0.31)
-    .to({}, { duration: 0.36 });
+  if (raton) {
+    const figura = quien.firstElementChild!, r = gsap.quickTo(figura, 'rotate', { duration: 0.9, ease: 'power3' }), x = gsap.quickTo(figura, 'x', { duration: 0.9, ease: 'power3' });
+    s.addEventListener('pointermove', (e) => { const v = e.clientX / innerWidth - 0.5; r(v * 9); x(v * 26); });
+  }
 }

@@ -31,17 +31,7 @@ barra?.addEventListener('click', (e) => { if ((e.target as Element).closest('a')
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && barra?.classList.contains('abierto')) { menu(false); abrir?.focus(); } });
 document.addEventListener('pointerdown', (e) => { if (barra && !barra.contains(e.target as Node)) menu(false); });
 
-/* Botón para detener lo que se mueve solo */
-let pausado = false;
-const pausas = todos<HTMLButtonElement>('[data-pausa]');
-for (const b of pausas) b.addEventListener('click', () => {
-  pausado = !pausado;
-  h.classList.toggle('quieto', pausado);
-  for (const x of pausas) { x.setAttribute('aria-pressed', String(pausado)); x.querySelector('span')!.textContent = pausado ? 'Reanudar movimiento' : 'Pausar movimiento'; }
-});
-const enPausa = () => pausado;
-
-portada({ quieto, enPausa });
+portada({ quieto, raton });
 visor(fijar);
 contacto(fijar);
 proyecto();
@@ -59,15 +49,12 @@ for (const c of todos('[data-comparador]')) {
 }
 
 if (!quieto) {
-  /* La frase de presentación se escribe al bajar */
+  /* La frase aparece palabra por palabra al bajar */
   const dicho = document.querySelector('[data-dicho]');
   if (dicho) {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: dicho, start: 'top 78%', end: 'bottom 62%', scrub: 0.4 } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: dicho, start: 'top 82%', end: 'bottom 66%', scrub: 0.4 } });
     tl.from(todos('.palabra', dicho), { opacity: 0.13, stagger: 0.12, duration: 0.2, ease: 'none' });
   }
-  /* El personaje entra caminando */
-  const figura = document.querySelector('[data-figura] svg');
-  if (figura) gsap.from(figura, { xPercent: -45, rotate: -14, ease: 'none', scrollTrigger: { trigger: figura, start: 'top 95%', end: 'top 35%', scrub: 0.6 } });
   /* Cada proyecto se asoma una sola vez */
   for (const m of todos('.montaje [data-equipo]')) gsap.from(m, { y: 46, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: m, start: 'top 96%', once: true } });
 }

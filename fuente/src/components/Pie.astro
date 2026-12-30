@@ -4,7 +4,7 @@ import Personaje from './Personaje.astro';
 import { ruta, sitio, whatsapp } from '../data/sitio';
 import { proyectos } from '../data/proyectos';
 ---
-<footer class="papel f-choco">
+<footer class="onda papel f-choco">
   <div class="firma"><Logo /><Personaje class="mascota" relleno="var(--borgona)" /></div>
   <div class="filas">
     <p>{sitio.persona}<br />Diseño y desarrollo web para negocios<br />Oaxaca, México</p>
@@ -13,7 +13,7 @@ import { proyectos } from '../data/proyectos';
   </div>
 </footer>
 <style>
-  footer{z-index:4;padding:clamp(56px,9vw,130px) var(--margen) 36px}
+  footer{padding:clamp(56px,9vw,130px) var(--margen) 36px}
   .firma{display:grid;grid-template-columns:1fr auto;align-items:end;gap:3vw;color:var(--rosa)}
   .firma :global(.logo){width:100%}
   .firma :global(.mascota){width:clamp(76px,15vw,250px)}

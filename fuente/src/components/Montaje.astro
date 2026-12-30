@@ -1,12 +1,14 @@
 ---
-/** El mismo marco para todos los proyectos: fondo arena, computadora y celular (o una app, o piezas impresas). */
+/** Los proyectos se acomodan todos igual: una flor atrás y encima computadora y celular, una app o piezas impresas. */
 import Foto from './Foto.astro';
+import Flor from './Flor.astro';
 import type { Proyecto } from '../data/proyectos';
 interface Props { portada: Proyecto['portada']; ancho?: boolean; decorativo?: boolean; urgente?: boolean | 'luego'; sizes?: string }
 const { portada, ancho = false, decorativo = false, urgente = false, sizes = '(max-width:760px) 72vw, 40vw' } = Astro.props;
 const alt = decorativo ? '' : portada.alt;
 ---
-<div class:list={['montaje', { ancho }]}>
+<div class:list={['montaje', { ancho, app: 'app' in portada }]}>
+  <Flor anillos={['var(--p)', 'var(--f)', 'var(--p)']} paso={20} />
   <div class="equipo" data-equipo>
     {'pc' in portada ? (
       <Fragment>
@@ -14,19 +16,22 @@ const alt = decorativo ? '' : portada.alt;
         <div class="celular"><Foto img={portada.cel} alt="" sizes="(max-width:760px) 22vw, 14vw" anchos={[220, 420, 780]} urgente={urgente} /></div>
       </Fragment>
     ) : 'app' in portada ? (
-      <div class="celular sola"><Foto img={portada.app} alt={alt} sizes="(max-width:760px) 34vw, 22vw" anchos={[280, 480, 700]} urgente={urgente} /></div>
+      <div class="celular sola"><Foto img={portada.app} alt={alt} sizes="(max-width:760px) 40vw, 24vw" anchos={[280, 480, 700]} urgente={urgente} /></div>
     ) : portada.piezas.map((p, i) => <div class="pieza"><Foto img={p} alt={i ? '' : alt} sizes="(max-width:760px) 44vw, 24vw" anchos={[320, 560, 900]} urgente={urgente} /></div>)}
   </div>
 </div>
 <style>
-  .montaje{container-type:size;aspect-ratio:16/10;background:var(--arena);border-radius:clamp(14px,1.8vw,30px);overflow:hidden;display:grid;place-items:center}
+  .montaje{container-type:size;position:relative;aspect-ratio:16/10;display:grid;place-items:center}
   .ancho{aspect-ratio:2.1/1}
-  .equipo{--u:min(1cqh,.68cqw);display:flex;align-items:flex-end;justify-content:center}
+  .montaje :global(.flor){position:absolute;left:50%;top:50%;width:auto;height:138cqh;max-width:none;translate:-50% -50%;transition:rotate 1.4s var(--salida)}
+  .equipo{--u:min(1cqh,.68cqw);position:relative;display:flex;align-items:flex-end;justify-content:center}
   .equipo .pantalla{width:calc(var(--u)*116);margin-bottom:calc(var(--u)*5)}
   .equipo .celular{--w:calc(var(--u)*31);flex:none;margin-left:calc(var(--u)*-17)}
-  .equipo .sola{--w:calc(var(--u)*39);margin:0}
-  .pieza{height:calc(var(--u)*82);box-shadow:0 1px 2px #281b2130,0 12px 30px #281b2126}
+  .equipo .sola{--w:calc(var(--u)*41);margin:0}
+  .app .equipo{--u:1cqh}
+  .app.ancho{aspect-ratio:1.75/1}
+  .pieza{height:calc(var(--u)*84);box-shadow:0 1px 2px #281b2130,0 12px 30px #281b2133}
   .pieza+.pieza{margin-left:calc(var(--u)*9)}
   .pieza :global(img){height:100%;width:auto;max-width:none}
-  @media (max-width:760px){.montaje{aspect-ratio:5/4}}
+  @media (max-width:760px){.montaje{aspect-ratio:5/4}.app,.app.ancho{aspect-ratio:1/1.12}}
 </style>

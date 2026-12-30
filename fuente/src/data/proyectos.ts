@@ -6,7 +6,7 @@
  * y la vista previa de WhatsApp se crean solos. Los pasos están en el README.
  *
  * Reglas: no inventar clientes ni resultados. Una propuesta sin contratar se marca
- * como "Propuesta conceptual" y va sin nombre, logotipo ni fotos del negocio.
+ * como "Página de ejemplo" y va sin nombre, logotipo ni fotos del negocio.
  */
 
 /** Fotografía de una página: computadora y celular, sin fondo. */
@@ -23,8 +23,10 @@ export type Bloque =
 export interface Proyecto {
   slug: string;
   nombre: string;
+  /** Color de su bloque en el inicio y de la entrada de su página. */
+  color: 'rosa' | 'choco' | 'borgona' | 'arena' | 'vino';
   categoria: string;
-  /** Qué es: propuesta conceptual, marca propia, proyecto escolar… Se muestra siempre. */
+  /** Qué es: página de ejemplo, marca propia, proyecto escolar… Se muestra siempre. */
   tipo: string;
   anio: number;
   resumen: string;
@@ -33,7 +35,7 @@ export interface Proyecto {
   soluciones?: [string, string][];
   proceso: [string, string][];
   hechoCon: string[];
-  /** Todos salen en el mismo marco: computadora y celular, una app (un celular) o hasta dos piezas impresas. */
+  /** Todos se acomodan igual: computadora y celular, una app (un celular) o hasta dos piezas impresas. */
   portada: { alt: string } & (Vista | { app: string } | { piezas: string[] });
   bloques: Bloque[];
   /** Solo si se puede visitar. */
@@ -41,97 +43,13 @@ export interface Proyecto {
   aviso?: string;
 }
 
-const avisoConcepto = 'Es una propuesta mía, hecha para enseñar cómo trabajo. No es un encargo ni la página oficial de ningún negocio. Los datos que se ven son de ejemplo.';
+const avisoConcepto = 'Es un ejemplo mío, hecho para enseñar cómo trabajo. No es un encargo ni la página oficial de ningún negocio. Los datos que se ven son de ejemplo.';
 
 export const proyectos: Proyecto[] = [
   {
-    slug: 'hotel-de-playa',
-    nombre: 'Hotel de playa',
-    categoria: 'Página web para hotel',
-    tipo: 'Propuesta conceptual',
-    anio: 2026,
-    resumen: 'Dices cuántos van y la lista deja solo los cuartos donde caben.',
-    objetivo: 'Quitarle al huésped la duda de qué cuarto le queda, y llevarlo a WhatsApp con su mensaje ya escrito.',
-    soluciones: [
-      ['Hay que preguntar para saber si caben', 'Se elige el número de personas y la lista se ajusta al momento.'],
-      ['El mensaje llega incompleto', 'La página arma el texto con el cuarto y las fechas.'],
-      ['Solo está en español', 'Un botón cambia toda la página a inglés.'],
-    ],
-    proceso: [
-      ['Un cartel de playa', 'La portada se lee como cartel impreso: una palabra enorme, el sol y dos olas.'],
-      ['Camastros que cuentan', 'Cada persona que agregas pone otro camastro en la arena.'],
-      ['Tres colores planos', 'Amarillo, rosa y morado oscuro. Se reconoce desde lejos y el texto no pierde contraste.'],
-    ],
-    hechoCon: ['HTML', 'CSS', 'JavaScript', 'SVG'],
-    portada: { pc: 'playa/pc-portada', cel: 'playa/cel-portada', alt: 'Portada del hotel de playa, con la palabra MAR sobre el sol y las olas, en computadora y celular' },
-    aviso: avisoConcepto,
-    bloques: [
-      { tipo: 'pantallas', titulo: '¿Cuántos vienen?', texto: 'Cambia el grupo y mira cómo se acorta la lista de cuartos.', estados: [
-        { nombre: '2 personas', pc: 'playa/pc-dos', cel: 'playa/cel-dos' },
-        { nombre: '6 personas', pc: 'playa/pc-seis', cel: 'playa/cel-seis' },
-      ] },
-    ],
-  },
-  {
-    slug: 'hotel-con-patio',
-    nombre: 'Hotel con patio',
-    categoria: 'Página web para hotel',
-    tipo: 'Propuesta conceptual',
-    anio: 2026,
-    resumen: 'La luz de la portada cambia con la hora del día y el cuarto se elige en el plano de la casa.',
-    objetivo: 'Que el huésped conozca el lugar, escoja su cuarto y pregunte por WhatsApp sin salir de la página.',
-    soluciones: [
-      ['La letra sale diminuta en celular', 'Todo se lee sin acercar la pantalla, y los botones se alcanzan con el pulgar.'],
-      ['Los cuartos solo vienen en una lista', 'Se tocan en el plano y dicen si el baño es privado o compartido.'],
-      ['El contacto está escondido', 'El botón para preguntar aparece en la primera pantalla.'],
-    ],
-    proceso: [
-      ['El patio al frente', 'Lo que se recuerda de una casa así es su patio, así que la portada es el patio y no una foto con texto encima.'],
-      ['Dibujo en vectores', 'Arcos, puerta y planta están dibujados en la misma página. Pesa poco y se ve nítido en cualquier tamaño.'],
-      ['La hora real', 'Al abrir, la portada toma la hora de Oaxaca. El control deja ver las demás.'],
-    ],
-    hechoCon: ['HTML', 'CSS', 'JavaScript', 'SVG'],
-    portada: { pc: 'patio/pc-dia', cel: 'patio/cel-noche', alt: 'Página del hotel con patio: de día en la computadora y de noche en el celular' },
-    aviso: avisoConcepto,
-    bloques: [
-      { tipo: 'pantallas', titulo: 'Mueve la hora', texto: 'La portada cambia de luz, y el cuarto se elige en el plano.', estados: [
-        { nombre: 'Tarde', pc: 'patio/pc-tarde', cel: 'patio/cel-tarde' },
-        { nombre: 'Noche', pc: 'patio/pc-noche', cel: 'patio/cel-noche' },
-        { nombre: 'Plano de la casa', pc: 'patio/pc-casa', cel: 'patio/cel-casa' },
-      ] },
-    ],
-  },
-  {
-    slug: 'recorridos-en-bici',
-    nombre: 'Recorridos en bici',
-    categoria: 'Página web para tours',
-    tipo: 'Propuesta conceptual',
-    anio: 2026,
-    resumen: 'Eliges una ruta y recorres su perfil con el dedo antes de apartar lugar.',
-    objetivo: 'Que alguien que no conoce la zona sepa qué ruta puede hacer y la consulte por WhatsApp.',
-    soluciones: [
-      ['No se sabe qué tan difícil es', 'Cada ruta dice distancia, nivel y cómo sube y baja el terreno.'],
-      ['Reservar falla o no se encuentra', 'Fecha, personas y nivel van juntos, con un solo botón.'],
-      ['Los títulos se enciman en celular', 'El acomodo se hizo primero para pantalla chica.'],
-    ],
-    proceso: [
-      ['El mapa manda', 'Las curvas de nivel son el fondo de toda la página, y la ruta naranja guía la vista hasta la llegada.'],
-      ['Letra de señal de camino', 'Títulos altos y apretados, que se leen de un vistazo.'],
-      ['Un perfil que se arrastra', 'Al mover el dedo, el punto avanza en el mapa y marca si vas de subida o de bajada.'],
-    ],
-    hechoCon: ['HTML', 'CSS', 'JavaScript', 'SVG'],
-    portada: { pc: 'sierra/pc-portada', cel: 'sierra/cel-portada', alt: 'Portada de recorridos en bici, con una ruta naranja sobre curvas de nivel, en computadora y celular' },
-    aviso: avisoConcepto,
-    bloques: [
-      { tipo: 'pantallas', titulo: 'Cambia de ruta', texto: 'El mapa, los datos y el perfil del terreno cambian juntos.', estados: [
-        { nombre: 'Ruta del valle', pc: 'sierra/pc-ruta1', cel: 'sierra/cel-ruta1' },
-        { nombre: 'Ruta de montaña', pc: 'sierra/pc-ruta2', cel: 'sierra/cel-ruta2' },
-      ] },
-    ],
-  },
-  {
     slug: 'hilo-terco',
     nombre: 'Hilo Terco',
+    color: 'rosa',
     categoria: 'Tienda en línea y marca',
     tipo: 'Marca propia',
     anio: 2026,
@@ -158,8 +76,46 @@ export const proyectos: Proyecto[] = [
     ],
   },
   {
+    slug: 'retoka',
+    nombre: 'Retoka',
+    color: 'choco',
+    categoria: 'App de edición de fotos',
+    tipo: 'App propia, en desarrollo',
+    anio: 2026,
+    resumen: 'Retoca, quita el fondo, desenfoca caras y arma collages desde el teléfono.',
+    objetivo: 'Juntar en una sola app los arreglos de foto que más se usan, sin mandar las fotos a otro lado.',
+    proceso: [
+      ['Cuatro acciones al frente', 'Retoque de rostro, quitar fondo, desenfocar caras y crear collage están a un toque de abrir la app.'],
+      ['Fondo negro, un solo acento', 'El color lo pone la foto. El verde lima solo marca lo que se puede tocar.'],
+      ['Las fotos se quedan contigo', 'Los proyectos se guardan en el teléfono y se pueden seguir editando después.'],
+    ],
+    hechoCon: ['React', 'TypeScript', 'Vite', 'MediaPipe', 'Swift'],
+    portada: { app: 'retoka/pantalla', alt: 'Pantalla de inicio de Retoka en un celular' },
+    bloques: [],
+  },
+  {
+    slug: 'ingles-en-iphone',
+    nombre: 'Inglés en iPhone',
+    color: 'borgona',
+    categoria: 'App de estudio',
+    tipo: 'App propia',
+    anio: 2026,
+    resumen: 'Reparte el estudio por día y guarda el avance.',
+    objetivo: 'Abrir la app y saber qué toca hoy, sin buscar en qué página se quedó uno.',
+    proceso: [
+      ['Una pantalla para hoy', 'Lo primero que aparece es la lección del día, cuánto dura y el botón para empezar.'],
+      ['El trabajo en partes chicas', 'Palabras, gramática y lectura van separadas, cada una con su tiempo.'],
+      ['Tranquila a propósito', 'Azules claros, letra grande y una mascota. Nada parpadea.'],
+    ],
+    hechoCon: ['HTML', 'CSS', 'JavaScript'],
+    portada: { app: 'ingles/pantalla', alt: 'Pantalla del día de la app de inglés en un celular' },
+    aviso: 'Se muestra solo la interfaz, con textos de ejemplo.',
+    bloques: [],
+  },
+  {
     slug: 'piknik',
     nombre: 'PikniK',
+    color: 'arena',
     categoria: 'Identidad y piezas impresas',
     tipo: 'Proyecto universitario en equipo',
     anio: 2026,
@@ -180,39 +136,33 @@ export const proyectos: Proyecto[] = [
     ],
   },
   {
-    slug: 'retoka',
-    nombre: 'Retoka',
-    categoria: 'App de edición de fotos',
-    tipo: 'App propia, en desarrollo',
+    slug: 'recorridos-en-bici',
+    nombre: 'Rueda la Sierra',
+    color: 'vino',
+    categoria: 'Página web para tours',
+    tipo: 'Página de ejemplo',
     anio: 2026,
-    resumen: 'Retoca, quita el fondo, desenfoca caras y arma collages desde el teléfono.',
-    objetivo: 'Juntar en una sola app los arreglos de foto que más se usan, sin mandar las fotos a otro lado.',
-    proceso: [
-      ['Cuatro acciones al frente', 'Retoque de rostro, quitar fondo, desenfocar caras y crear collage están a un toque de abrir la app.'],
-      ['Fondo negro, un solo acento', 'El color lo pone la foto. El verde lima solo marca lo que se puede tocar.'],
-      ['Las fotos se quedan contigo', 'Los proyectos se guardan en el teléfono y se pueden seguir editando después.'],
+    resumen: 'Eliges una ruta y recorres su perfil con el dedo antes de apartar lugar.',
+    objetivo: 'Que alguien que no conoce la zona sepa qué ruta puede hacer y la consulte por WhatsApp.',
+    soluciones: [
+      ['No se sabe qué tan difícil es', 'Cada ruta dice distancia, nivel y cómo sube y baja el terreno.'],
+      ['Reservar falla o no se encuentra', 'Fecha, personas y nivel van juntos, con un solo botón.'],
+      ['Los títulos se enciman en celular', 'El acomodo se hizo primero para pantalla chica.'],
     ],
-    hechoCon: ['React', 'TypeScript', 'Vite', 'MediaPipe', 'Swift'],
-    portada: { app: 'retoka/pantalla', alt: 'Pantalla de inicio de Retoka en un celular' },
-    bloques: [],
-  },
-  {
-    slug: 'ingles-en-iphone',
-    nombre: 'Inglés en iPhone',
-    categoria: 'App de estudio',
-    tipo: 'App propia',
-    anio: 2026,
-    resumen: 'Reparte el estudio por día y guarda el avance.',
-    objetivo: 'Abrir la app y saber qué toca hoy, sin buscar en qué página se quedó uno.',
     proceso: [
-      ['Una pantalla para hoy', 'Lo primero que aparece es la lección del día, cuánto dura y el botón para empezar.'],
-      ['El trabajo en partes chicas', 'Palabras, gramática y lectura van separadas, cada una con su tiempo.'],
-      ['Tranquila a propósito', 'Azules claros, letra grande y una mascota. Nada parpadea.'],
+      ['El mapa manda', 'Las curvas de nivel son el fondo de toda la página, y la ruta naranja guía la vista hasta la llegada.'],
+      ['Letra de señal de camino', 'Títulos altos y apretados, que se leen de un vistazo.'],
+      ['Un perfil que se arrastra', 'Al mover el dedo, el punto avanza en el mapa y marca si vas de subida o de bajada.'],
     ],
-    hechoCon: ['HTML', 'CSS', 'JavaScript'],
-    portada: { app: 'ingles/pantalla', alt: 'Pantalla del día de la app de inglés en un celular' },
-    aviso: 'Se muestra solo la interfaz, con textos de ejemplo.',
-    bloques: [],
+    hechoCon: ['HTML', 'CSS', 'JavaScript', 'SVG'],
+    portada: { pc: 'sierra/pc-portada', cel: 'sierra/cel-portada', alt: 'Portada de Rueda la Sierra, con una ruta naranja sobre curvas de nivel, en computadora y celular' },
+    aviso: avisoConcepto,
+    bloques: [
+      { tipo: 'pantallas', titulo: 'Cambia de ruta', texto: 'El mapa, los datos y el perfil del terreno cambian juntos.', estados: [
+        { nombre: 'Ruta del valle', pc: 'sierra/pc-ruta1', cel: 'sierra/cel-ruta1' },
+        { nombre: 'Ruta de montaña', pc: 'sierra/pc-ruta2', cel: 'sierra/cel-ruta2' },
+      ] },
+    ],
   },
 ];
 

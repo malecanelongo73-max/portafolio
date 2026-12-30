@@ -6,7 +6,7 @@ import Contacto from '../components/Contacto.astro';
 import Visor from '../components/Visor.astro';
 import Intro from '../components/Intro.astro';
 import { ruta, sitio } from '../data/sitio';
-import fraunces from '../letras/fraunces.woff2?url';
+import maldinovaa from '../letras/maldinovaa.woff?url';
 import dm from '../letras/dm-sans.woff2?url';
 
 interface Props { titulo: string; descripcion: string; og?: string; ogAlt?: string; intro?: boolean; indexar?: boolean; ld?: Record<string, unknown> }
@@ -22,7 +22,7 @@ const imagenOg = new URL(og, Astro.site).href;
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     {indexar ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#281B21" />
+    <meta name="theme-color" content="#581C2D" />
     <link rel="icon" href={ruta('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={ruta('/favicon.png')} sizes="96x96" type="image/png" />
     <link rel="apple-touch-icon" href={ruta('/apple-touch-icon.png')} />
@@ -37,7 +37,7 @@ const imagenOg = new URL(og, Astro.site).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href={fraunces} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={maldinovaa} as="font" type="font/woff" crossorigin />
     <link rel="preload" href={dm} as="font" type="font/woff2" crossorigin />
     <script is:inline define:vars={{ intro }}>
       const h = document.documentElement;
