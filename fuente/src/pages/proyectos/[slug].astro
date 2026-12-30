@@ -12,9 +12,8 @@ export function getStaticPaths() {
 }
 interface Props { p: Proyecto; siguiente: Proyecto }
 const { p, siguiente } = Astro.props;
-const og = await getImage('app' in p.portada
-  ? { src: imagen(p.portada.app), width: 1200, height: 630, fit: 'contain', background: '#EADBC9', format: 'jpg', quality: 82 }
-  : { src: imagen('pc' in p.portada ? p.portada.pc : p.portada.piezas[0]!), width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 78 });
+const compartir = 'app' in p.portada ? p.portada.app.replace(/[^/]+$/, 'compartir') : 'pc' in p.portada ? p.portada.pc : p.portada.piezas[0]!;
+const og = await getImage({ src: imagen(compartir), width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
 ---
 <Base titulo={`${p.nombre}: ${p.categoria.toLowerCase()} | MALDINOVAA`} descripcion={`${p.tipo}. ${p.resumen}`} og={og.src} ogAlt={p.portada.alt}>
   <article>

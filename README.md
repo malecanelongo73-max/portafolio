@@ -21,7 +21,7 @@ Portafolio de Malek Mendoza: diseño y desarrollo web para negocios, desde Oaxac
 1. Crea una carpeta en `fuente/src/img/`, por ejemplo `fuente/src/img/cafeteria/`, y pon ahí las imágenes en JPG, PNG o WebP. El sitio las reduce solo.
 2. Abre `fuente/src/data/proyectos.ts`, copia un bloque de `proyectos` y cambia sus textos. Las imágenes se escriben sin extensión: `cafeteria/pc-portada`.
 
-La portada pide una captura de computadora (`pc`, 1800 × 1125) y una de celular (`cel`, 780 × 1688). Si es una app, usa `app` con una sola captura de celular. Si son piezas impresas, usa `piezas` con una o dos imágenes. Todas salen en el mismo marco, así que no hace falta preparar fondos ni maquetas.
+La portada pide una captura de computadora (`pc`, 1800 × 1125) y una de celular (`cel`, 780 × 1688). Si es una app, usa `app` con una sola captura de celular, y pon en la misma carpeta una imagen `compartir` de 1200 × 630 para la vista previa de WhatsApp. Si son piezas impresas, usa `piezas` con una o dos imágenes. Todas salen en el mismo marco, así que no hace falta preparar fondos ni maquetas.
 
 Los proyectos aparecen en el orden del archivo, y el primero sale más grande. La página del proyecto, el botón de siguiente, el mapa del sitio y la vista previa de WhatsApp se crean solos. Si falta una imagen, la compilación se detiene y dice cuál.
 
