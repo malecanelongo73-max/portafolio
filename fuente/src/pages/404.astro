@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Personaje from '../components/Personaje.astro';
+import { ruta } from '../data/sitio';
+---
+<Base titulo="Esta página no existe | MALDINOVAA" descripcion="La página que buscas no existe o cambió de lugar." indexar={false}>
+  <section class="nada papel f-vino">
+    <Personaje relleno="var(--rosa)" />
+    <h1>Aquí no hay nada</h1>
+    <p>La página cambió de lugar o el enlace viene incompleto.</p>
+    <a class="boton" href={ruta('/#proyectos')}>Ver los proyectos</a>
+  </section>
+</Base>
+<style>
+  .nada{min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;gap:22px;padding:120px var(--margen) 80px;color:var(--crema)}
+  .nada :global(svg){width:min(58vw,300px);color:var(--choco)}
+  h1{font-size:clamp(2.8rem,8vw,7rem);color:var(--rosa)}
+</style>

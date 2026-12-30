@@ -1,0 +1,48 @@
+---
+/** Pantalla de contacto. Arma el mensaje de WhatsApp con lo que se escribe; no guarda nada. */
+import { sitio } from '../data/sitio';
+const temas = ['Una página nueva', 'Arreglar la que tengo', 'Un menú o catálogo', 'Diseño para redes o impresos', 'Otra cosa'];
+---
+<dialog id="pantalla-contacto" class="contacto papel f-vino" aria-labelledby="t-contacto" data-lenis-prevent>
+  <form method="dialog" id="form-contacto" data-tel={sitio.telefono} novalidate>
+    <button type="button" class="cerrar" data-cerrar>Cerrar</button>
+    <h2 id="t-contacto">¿Qué necesita tu negocio?</h2>
+    <div class="campos">
+      <fieldset>
+        <legend>Busco</legend>
+        <div class="temas">{temas.map((t, i) => <label><input type="radio" name="tema" value={t} checked={i === 0} /><span>{t}</span></label>)}</div>
+      </fieldset>
+      <label class="campo"><span>Tu nombre</span><input name="nombre" type="text" autocomplete="name" /></label>
+      <label class="campo"><span>Tu negocio</span><input name="negocio" type="text" autocomplete="organization" /></label>
+      <label class="campo ancho"><span>Tu página actual, si tienes</span><input name="pagina" type="text" inputmode="url" autocomplete="url" /></label>
+    </div>
+    <div class="fin">
+      <button type="submit" class="boton">Abrir WhatsApp con mi mensaje</button>
+      <p>Aquí no se guarda nada. Lo que escribas solo sirve para armar el mensaje, y tú decides si lo mandas. También puedes escribir a <a href={`mailto:${sitio.correo}`}>{sitio.correo}</a>.</p>
+    </div>
+  </form>
+</dialog>
+<style>
+  .contacto{position:fixed;inset:0;width:100%;height:100dvh;overflow-y:auto;overscroll-behavior:contain;clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
+  .contacto:global(.lleno){clip-path:circle(150vmax at var(--x,50%) var(--y,50%))}
+  .contacto::backdrop{background:none}
+  form{min-height:100%;display:grid;align-content:center;padding:clamp(76px,10vh,110px) var(--margen) 40px;max-width:1240px;margin:auto}
+  h2{color:var(--rosa);font-size:clamp(2.3rem,min(6.2vw,10vh),6.4rem);max-width:12em}
+  .cerrar{position:absolute;top:20px;right:var(--margen);min-height:46px;padding:0 22px;border:2px solid currentColor;border-radius:99px;background:none;font:600 16px var(--etiqueta)}
+  .campos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vh,34px) clamp(20px,4vw,60px);margin:clamp(26px,5vh,54px) 0 clamp(24px,4vh,44px)}
+  fieldset{border:0;margin:0;padding:0;grid-column:1/-1;min-width:0}
+  legend,.campo span{font:400 18px/1.3 var(--maquina);padding:0}
+  .temas{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .temas label{position:relative}
+  .temas input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .temas span{display:block;padding:12px 20px;border:2px solid #f5ebdd80;border-radius:99px;font:500 17px/1.2 var(--etiqueta);transition:background-color .2s,color .2s}
+  .temas input:checked+span{background:var(--rosa);border-color:var(--rosa);color:var(--choco)}
+  .temas input:focus-visible+span{outline:3px solid var(--crema);outline-offset:3px}
+  .campo{display:block}
+  .campo.ancho{grid-column:1/-1}
+  .campo input{display:block;width:100%;margin-top:4px;padding:10px 0 12px;border:0;border-bottom:2px solid #f5ebddb0;border-radius:0;background:none;font:500 clamp(19px,1.8vw,26px)/1.3 var(--etiqueta)}
+  .campo input:focus{outline:0;border-color:var(--rosa);box-shadow:0 2px 0 var(--rosa)}
+  .fin{display:flex;flex-wrap:wrap;align-items:center;gap:18px 34px}
+  .fin p{flex:1 1 320px;max-width:58ch;font-size:16px;line-height:1.5}
+  @media (max-width:760px){.campos{grid-template-columns:1fr}form{align-content:start}.fin .boton{width:100%}.temas span{padding:11px 16px;font-size:16px}.fin p a{overflow-wrap:anywhere}}
+</style>

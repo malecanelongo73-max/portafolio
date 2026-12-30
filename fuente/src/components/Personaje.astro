@@ -1,0 +1,12 @@
+---
+/** El cursor con gafas del logotipo original. "relleno" pinta de color el cuerpo, los guantes y los tenis. */
+import { cuerpo, cara, destellos, relleno as interior } from '../data/logotipo';
+interface Props { class?: string; relleno?: string }
+const { relleno = 'transparent' } = Astro.props;
+---
+<svg class:list={['personaje', Astro.props.class]} viewBox="258 440 694 682" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+  <path d={interior} fill={relleno} fill-rule="nonzero" />
+  <path d={cuerpo} />
+  <g class="cara">{cara.map((d) => <path d={d} />)}</g>
+  <g class="destellos">{destellos.map((d) => <path d={d} />)}</g>
+</svg>

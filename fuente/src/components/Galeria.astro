@@ -1,0 +1,67 @@
+---
+import Foto from './Foto.astro';
+import Pausa from './Pausa.astro';
+import { galeria, proyecto } from '../data/proyectos';
+import { imagen } from '../data/imagenes';
+import { ruta } from '../data/sitio';
+---
+<section class="galeria papel f-vino" id="proyectos" aria-labelledby="t-proyectos">
+  <div class="cabeza"><h2 id="t-proyectos">Proyectos</h2><p>Desliza las filas o toca una imagen para abrir el proyecto.</p><Pausa /></div>
+  {galeria.map((fila, f) => (
+    <div class="fila" data-fila={f % 2 ? 1 : -1}>
+      <div class="pista">
+        {[0, 1].map((copia) => (
+          <ul aria-hidden={copia ? 'true' : undefined}>
+            {fila.map((t) => {
+              const p = proyecto(t.va), m = imagen(t.img);
+              return (
+                <li style={`--r:${(m.width / m.height).toFixed(3)}`}>
+                  <a href={ruta(`/proyectos/${p.slug}/${t.ancla ? '#' + t.ancla : ''}`)} tabindex={copia ? -1 : undefined} data-ver draggable="false">
+                    <Foto img={t.img} alt="" sizes={m.width > m.height ? '(max-width:760px) 118vw, 72vh' : '(max-width:760px) 60vw, 36vh'} anchos={[420, 760, 1100, 1600]} />
+                    <span class="rotulo"><b>{t.nombre ?? p.nombre}</b> {t.detalle ?? p.categoria}{p.tipo === 'Propuesta conceptual' && <em>Propuesta conceptual</em>}</span>
+                    <svg class="ir" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" /><path d="M17 31 31 17M19 17h12v12" /></svg>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        ))}
+      </div>
+    </div>
+  ))}
+</section>
+<style>
+  .galeria{z-index:4;padding:clamp(100px,13vh,150px) 0 clamp(56px,9vh,110px);overflow:clip}
+  .cabeza{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 32px;padding:0 var(--margen) clamp(24px,4vh,44px)}
+  .cabeza h2{grid-row:1/3}
+  .cabeza p{max-width:30ch;grid-column:2}
+  .cabeza :global(.pausa){justify-self:start;grid-column:2}
+  .fila{overflow:clip;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  .fila+.fila{margin-top:8px}
+  .fila:active{cursor:grabbing}
+  .pista{display:flex;width:max-content;will-change:transform}
+  ul{display:flex;gap:8px;padding-right:8px}
+  li{height:var(--alto);width:calc(var(--alto)*var(--r));--alto:clamp(250px,43vh,560px)}
+  a{position:relative;display:block;height:100%;overflow:hidden;background:var(--borgona);-webkit-user-drag:none}
+  a :global(img){width:100%;height:100%;object-fit:cover;transition:transform 1s var(--salida);pointer-events:none}
+  .rotulo{position:absolute;left:0;bottom:0;max-width:calc(100% - 76px);padding:11px 18px 10px 14px;background:var(--vino);color:var(--crema);font:500 16px/1.3 var(--etiqueta);border-radius:0 14px 0 0}
+  .rotulo b{display:block;font-weight:700}
+  .rotulo em{display:block;font:400 15px/1.3 var(--maquina);color:var(--rosa)}
+  .ir{position:absolute;right:14px;bottom:14px;width:48px;fill:var(--rosa);transition:transform .45s var(--salida)}
+  .ir path{fill:none;stroke:var(--choco);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+  @media (hover:hover){
+    .ir{transform:scale(0) rotate(-90deg)}
+    a:hover .ir,a:focus-visible .ir{transform:none}
+    a:hover :global(img){transform:scale(1.055)}
+  }
+  a:focus-visible{outline-offset:-6px;outline-color:var(--rosa);border-radius:0}
+  @media (max-width:760px){
+    .cabeza{grid-template-columns:1fr}
+    .cabeza h2,.cabeza p,.cabeza :global(.pausa){grid-column:1;grid-row:auto}
+    .cabeza p{margin-top:14px;max-width:none}
+    li{--alto:clamp(230px,36svh,330px)}
+  }
+  :global(html:not(.js)) .fila{overflow-x:auto}
+  :global(html:not(.js)) ul[aria-hidden]{display:none}
+  @media (prefers-reduced-motion:reduce){.fila{overflow-x:auto;touch-action:auto}ul[aria-hidden]{display:none}}
+</style>

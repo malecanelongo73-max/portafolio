@@ -1,0 +1,7 @@
+---
+import { letras } from '../data/logotipo';
+interface Props { class?: string }
+---
+<svg class:list={['logo', Astro.props.class]} viewBox="70 174 1118 332" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+  {letras.map((d) => <path d={d} />)}
+</svg>

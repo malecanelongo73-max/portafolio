@@ -1,0 +1,27 @@
+---
+import Comparador from './Comparador.astro';
+import { beneficios } from '../data/servicios';
+import { mensajes, whatsapp } from '../data/sitio';
+---
+<section class="renovacion papel f-crema" id="renovacion" aria-labelledby="t-renovacion">
+  <div class="dice">
+    <h2 id="t-renovacion">¿Tu página web necesita una renovación?</h2>
+    <p>Si en el celular hay que acercar la pantalla para leerla, tus clientes se van antes de preguntar. Esto es lo que puedo ponerle a la tuya:</p>
+    <ul>{beneficios.map((b) => <li>{b}</li>)}</ul>
+    <a class="boton oscuro" href={whatsapp(mensajes.propuesta)} target="_blank" rel="noopener" data-iman>Quiero ver mi propuesta</a>
+  </div>
+  <div class="muestra">
+    <Comparador id="cmp-inicio" antes="patio/cel-sin-adaptar" despues="patio/cel-dia" />
+    <p>Arrastra la línea. Es la misma página en el mismo celular, con un diseño de ejemplo mío.</p>
+  </div>
+</section>
+<style>
+  .renovacion{z-index:4;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(40px,7vw,130px);align-items:center;padding:clamp(88px,15vh,190px) var(--margen)}
+  h2{color:var(--vino);font-size:clamp(2.6rem,5.7vw,6.4rem)}
+  .dice>p{max-width:46ch;margin:clamp(20px,2.4vw,34px) 0 clamp(20px,2.4vw,34px);font-size:1.12em}
+  ul{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,3vw,48px);margin-bottom:clamp(28px,3vw,44px);border-top:2px solid var(--vino)}
+  li{padding:14px 0 12px;border-bottom:1px solid #581c2d55;font:600 clamp(17px,1.25vw,21px)/1.3 var(--etiqueta)}
+  .muestra>p{text-align:center;max-width:34ch;margin:16px auto 0;font-size:17px}
+  @media (max-width:900px){.renovacion{grid-template-columns:1fr}}
+  @media (max-width:520px){ul{grid-template-columns:1fr}li{padding:12px 0 10px}.boton{width:100%}}
+</style>

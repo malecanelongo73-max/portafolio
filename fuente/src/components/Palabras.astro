@@ -1,0 +1,6 @@
+---
+/** Parte un texto en palabras para que aparezcan una por una al bajar. */
+interface Props { texto: string }
+const palabras = Astro.props.texto.split(' ');
+---
+{palabras.map((p, i) => <Fragment><span class="palabra">{p}</span>{i < palabras.length - 1 ? ' ' : ''}</Fragment>)}

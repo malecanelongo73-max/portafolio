@@ -1,0 +1,26 @@
+---
+import Logo from './Logo.astro';
+import Personaje from './Personaje.astro';
+import { ruta, sitio, whatsapp } from '../data/sitio';
+import { proyectos } from '../data/proyectos';
+---
+<footer class="papel f-choco">
+  <div class="firma"><Logo /><Personaje class="mascota" relleno="var(--borgona)" /></div>
+  <div class="filas">
+    <p>{sitio.persona}<br />Diseño y desarrollo web para negocios<br />Oaxaca, México</p>
+    <nav aria-label="Proyectos"><ul>{proyectos.map((p) => <li><a href={ruta(`/proyectos/${p.slug}/`)}>{p.nombre}</a></li>)}</ul></nav>
+    <ul><li><a href={whatsapp()} target="_blank" rel="noopener">WhatsApp {sitio.telefonoVisible}</a></li><li><a href={`mailto:${sitio.correo}`}>{sitio.correo}</a></li><li><a href={ruta('/')}>Volver al inicio</a></li></ul>
+  </div>
+</footer>
+<style>
+  footer{z-index:4;padding:clamp(56px,9vw,130px) var(--margen) 36px}
+  .firma{display:grid;grid-template-columns:1fr auto;align-items:end;gap:3vw;color:var(--rosa)}
+  .firma :global(.logo){width:100%}
+  .firma :global(.mascota){width:clamp(76px,15vw,250px)}
+  .filas{display:grid;grid-template-columns:1.1fr 1.4fr 1.1fr;gap:32px;margin-top:clamp(36px,5vw,72px);padding-top:26px;border-top:1px solid #f5ebdd40;font-size:17px}
+  nav ul{columns:2;column-gap:24px}
+  li{break-inside:avoid}
+  a{display:inline-block;padding:7px 0;text-decoration:none;overflow-wrap:anywhere}
+  a:hover{text-decoration:underline;text-underline-offset:.3em}
+  @media (max-width:820px){.filas{grid-template-columns:1fr}}
+</style>

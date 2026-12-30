@@ -1,0 +1,48 @@
+---
+import Logo from './Logo.astro';
+import { ruta, whatsapp } from '../data/sitio';
+const enlaces = [
+  ['Inicio', ruta('/')],
+  ['Proyectos', ruta('/#proyectos')],
+  ['Servicios', ruta('/#servicios')],
+  ['Sobre mí', ruta('/#sobre-mi')],
+];
+---
+<header class="barra" id="barra">
+  <nav aria-label="Principal">
+    <a class="marca" href={ruta('/')} aria-label="MALDINOVAA, ir al inicio"><Logo /></a>
+    <button class="abrir" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul id="menu">{enlaces.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+    <a class="contacto" href={whatsapp()} data-contacto>Contacto</a>
+  </nav>
+</header>
+<style>
+  .barra{position:fixed;inset:clamp(10px,1.6vh,18px) 0 auto;z-index:50;display:grid;justify-items:center;pointer-events:none}
+  nav{pointer-events:auto;display:flex;align-items:center;gap:clamp(4px,.6vw,10px);padding:7px 7px 7px 20px;background:var(--choco);color:var(--crema);border-radius:34px;box-shadow:0 0 0 1px #f5ebdd26,0 10px 30px #1a0f1455;font:500 16px/1 var(--etiqueta)}
+  .marca{display:block;width:128px;color:var(--rosa);margin-right:8px;flex:none}
+  ul{display:flex}
+  li a{display:block;padding:15px 13px;text-decoration:none;border-radius:99px;transition:color .25s}
+  .contacto{display:grid;place-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--rosa);color:var(--choco);font-weight:600;text-decoration:none;transition:background-color .25s}
+  .abrir{display:none}
+  @media (hover:hover){li a:hover{color:var(--rosa)}.contacto:hover{background:var(--crema)}}
+  /* Nace como un círculo y se abre, igual que en la referencia */
+  @media (prefers-reduced-motion:no-preference){
+    :global(html.js) nav{animation:abre .75s var(--salida) var(--espera,.15s) both}
+    :global(html.con-intro) nav{--espera:1.75s}
+  }
+  @keyframes abre{from{clip-path:inset(0 calc(50% - 30px) round 34px)}to{clip-path:inset(-20px -20px -60px round 34px)}}
+  @media (max-width:760px){
+    nav{width:calc(100vw - 24px);max-width:480px;flex-wrap:wrap;gap:0 6px;padding:7px 7px 7px 18px}
+    .marca{margin-right:auto;width:124px}
+    .abrir{display:block;order:2;border:0;background:none;min-height:46px;padding:0 14px;font:500 16px var(--etiqueta)}
+    .contacto{order:3;padding:0 18px}
+    ul{order:4;flex:1 0 100%;display:grid;visibility:hidden;margin-left:-11px;max-height:0;overflow:hidden;transition:max-height .45s var(--salida),visibility .45s}
+    .abierto ul{max-height:320px;visibility:visible}
+    li a{font:700 1.9rem/1 var(--titulo);padding:13px 11px;letter-spacing:-.02em}
+    li:first-child a{padding-top:20px}
+    li:last-child a{padding-bottom:20px}
+    :global(html:not(.js)) .abrir{display:none}
+  }
+  @media (max-width:385px){nav{padding-left:14px;gap:0 2px}.marca{width:104px}.abrir{padding:0 9px}.contacto{padding:0 14px}ul{margin-left:-7px}}
+  @media (max-width:335px){.marca{width:88px}.abrir,.contacto{font-size:15px}}
+</style>

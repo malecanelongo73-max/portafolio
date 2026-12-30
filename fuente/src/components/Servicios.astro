@@ -1,0 +1,59 @@
+---
+import { servicios } from '../data/servicios';
+import { ruta } from '../data/sitio';
+/** Flor de borde ondulado: un círculo cuyo radio sube y baja. */
+const flor = (petalos: number, onda: number) => {
+  const n = petalos * 16;
+  const pts = Array.from({ length: n }, (_, i) => {
+    const t = (i / n) * Math.PI * 2, r = 92 + onda * Math.cos(petalos * t);
+    return `${(100 + r * Math.cos(t)).toFixed(1)} ${(100 + r * Math.sin(t)).toFixed(1)}`;
+  });
+  return `M${pts.join('L')}Z`;
+};
+const formas = [flor(10, 7), flor(8, 8), flor(12, 5.5)];
+const colores = ['vino', 'crema', 'choco', 'borgona', 'crema', 'choco', 'vino', 'crema'];
+---
+<section class="servicios papel f-rosa" id="servicios" aria-labelledby="t-servicios">
+  <div class="cabeza"><h2 id="t-servicios">Servicios</h2><p>Lo que puedo hacer por tu negocio. Donde ya hay un trabajo que ver, está el enlace.</p></div>
+  <ul>
+    {servicios.map((s, i) => (
+      <li class={`c-${colores[i % colores.length]}`} style={`--i:${i}`}>
+        <div class="flor">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><path d={formas[i % 3]} /></svg>
+          <h3>{s.nombre}</h3>
+        </div>
+        <div class="dice">
+          <p>{s.texto}</p>
+          {s.ejemplo && <a href={ruta(`/proyectos/${s.ejemplo.proyecto}/`)}>Ver {s.ejemplo.nombre}</a>}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .servicios{z-index:4;padding:clamp(88px,14vh,170px) var(--margen) clamp(88px,14vh,170px);overflow:clip}
+  .cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(32px,5vw,72px)}
+  .cabeza h2{color:var(--vino)}
+  .cabeza p{max-width:34ch}
+  ul{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1vw,20px) 0;margin:0 calc(var(--margen)*-.35)}
+  li{position:relative;aspect-ratio:1;display:grid;place-content:center;text-align:center;margin:0 -1.5%;transform:translateY(calc((mod(var(--i),2)*2 - 1)*5%))}
+  .flor{display:contents}
+  .flor svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--f);animation:gira calc(38s + var(--i)*5s) linear infinite}
+  li:nth-child(even) svg{animation-direction:reverse}
+  h3,.dice{position:relative;color:var(--t)}
+  h3{font-size:clamp(1.35rem,1.95vw,2.5rem);max-width:9em;margin:auto;padding:0 6%}
+  .dice{padding:.7em 17% 0;font-size:clamp(16px,1.12vw,20px);line-height:1.38}
+  .dice a{display:inline-block;margin-top:.3em;padding:12px 0;font:600 1em/1.2 var(--etiqueta);text-underline-offset:.3em;text-decoration-thickness:2px}
+  .c-vino{--f:var(--vino);--t:var(--crema)}.c-crema{--f:var(--crema);--t:var(--choco)}.c-choco{--f:var(--choco);--t:var(--crema)}.c-borgona{--f:var(--borgona);--t:var(--crema)}
+  @keyframes gira{to{transform:rotate(1turn)}}
+  :global(html.quieto) .flor svg{animation-play-state:paused}
+  @media (max-width:1180px){
+    /* La flor lleva el nombre; el detalle va debajo */
+    ul{gap:28px 12px;margin:0}
+    li{aspect-ratio:auto;display:block;margin:0;transform:none}
+    .flor{position:relative;display:grid;place-content:center;aspect-ratio:1}
+    .dice{--t:var(--choco);padding:.5em 4% 0;font-size:16.5px}
+    h3{font-size:clamp(1.12rem,2.5vw,1.75rem);padding:0 10%;hyphens:manual}
+  }
+  @media (max-width:820px){ul{grid-template-columns:1fr 1fr;margin:0 -8px}h3{font-size:clamp(1.1rem,5vw,2rem)}}
+</style>
