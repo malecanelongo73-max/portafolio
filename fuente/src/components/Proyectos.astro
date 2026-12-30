@@ -1,0 +1,34 @@
+---
+import Montaje from './Montaje.astro';
+import { proyectos } from '../data/proyectos';
+import { ruta } from '../data/sitio';
+---
+<section class="proyectos papel f-crema" id="proyectos" aria-labelledby="t-proyectos">
+  <div class="cabeza"><h2 id="t-proyectos">Proyectos</h2><p>Una selección. Toca uno para verlo por dentro.</p></div>
+  <ul>
+    {proyectos.map((p, i) => (
+      <li>
+        <a href={ruta(`/proyectos/${p.slug}/`)} data-ver>
+          <Montaje portada={p.portada} ancho={i === 0} decorativo urgente={i === 0 && 'luego'} sizes={i === 0 ? '(max-width:760px) 72vw, 56vw' : '(max-width:760px) 72vw, 34vw'} />
+          <span class="pie"><b>{p.nombre}</b><span>{p.categoria}</span><em>{p.tipo}</em></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .proyectos{z-index:4;padding:clamp(56px,9vh,110px) var(--margen) clamp(88px,15vh,180px)}
+  .cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:clamp(30px,4.4vw,68px)}
+  .cabeza h2{color:var(--vino)}
+  .cabeza p{max-width:28ch}
+  ul{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,84px) clamp(20px,3vw,52px)}
+  li:first-child{grid-column:1/-1}
+  a{display:block;text-decoration:none}
+  a :global(.equipo){transition:transform .8s var(--salida)}
+  .pie{display:grid;grid-template-columns:1fr auto;gap:2px 20px;align-items:baseline;margin-top:18px;font:500 17px/1.35 var(--etiqueta)}
+  .pie b{font:800 clamp(1.5rem,2.2vw,2.5rem)/1.05 var(--titulo);letter-spacing:-.02em;color:var(--vino)}
+  .pie>span{grid-row:2}
+  .pie em{grid-column:2;grid-row:2;font:400 16px/1.35 var(--maquina);text-align:right}
+  @media (hover:hover){a:hover :global(.equipo){transform:scale(1.03)}a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em}}
+  @media (max-width:760px){ul{grid-template-columns:1fr}.pie{grid-template-columns:1fr;margin-top:14px}.pie em{grid-column:1;grid-row:3;text-align:left}}
+</style>

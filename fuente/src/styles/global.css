@@ -7,7 +7,7 @@
 @font-face{font-family:'DM r';src:local('Arial');size-adjust:102%;ascent-override:97%;descent-override:30%}
 
 :root{
-  --vino:#581C2D;--borgona:#782F40;--crema:#F5EBDD;--rosa:#E8B5BF;--choco:#281B21;
+  --vino:#581C2D;--borgona:#782F40;--crema:#F5EBDD;--rosa:#E8B5BF;--choco:#281B21;--arena:#EADBC9;
   --titulo:Fraunces,'Fraunces r',Georgia,serif;
   --texto:'DM Sans','DM r',system-ui,sans-serif;
   --etiqueta:'Space Grotesk','DM Sans',system-ui,sans-serif;

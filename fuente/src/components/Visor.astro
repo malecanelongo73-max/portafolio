@@ -1,13 +1,11 @@
 ---
-/** Galería ampliada. La usan las barajas y las imágenes de cada proyecto. */
-import { ruta } from '../data/sitio';
+/** Galería ampliada. La usan las imágenes de cada proyecto. */
 ---
-<dialog id="visor" class="visor papel f-choco" aria-label="Imagen ampliada" data-base={ruta('/proyectos/')} data-lenis-prevent>
+<dialog id="visor" class="visor papel f-choco" aria-label="Imagen ampliada" data-lenis-prevent>
   <div class="arriba"><p aria-live="polite"><span data-pie></span> <small data-cuenta></small></p><button type="button" data-cerrar>Cerrar</button></div>
   <div class="marco"><img alt="" data-foto /></div>
   <div class="abajo">
     <button type="button" data-mueve="-1" aria-label="Imagen anterior"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M36 24H12M22 13 11 24l11 11" /></svg></button>
-    <a data-ir href={ruta('/')}>Abrir el proyecto</a>
     <button type="button" data-mueve="1" aria-label="Imagen siguiente"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 24h24M26 13l11 11-11 11" /></svg></button>
   </div>
 </dialog>
@@ -25,7 +23,5 @@ import { ruta } from '../data/sitio';
   .abajo{justify-content:center}
   .abajo button{padding:0;display:grid;place-items:center}
   .abajo svg{width:26px;fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
-  a{font:600 17px var(--etiqueta);padding:14px 8px;text-underline-offset:.3em}
-  a[hidden]{display:none}
   @media (hover:hover){button:hover{background:var(--rosa);border-color:var(--rosa);color:var(--choco)}}
 </style>

@@ -1,142 +1,77 @@
 ---
 /** Dibuja cada tipo de bloque de un proyecto (ver los tipos en src/data/proyectos.ts). */
 import Foto from './Foto.astro';
-import Comparador from './Comparador.astro';
 import type { Bloque } from '../data/proyectos';
-import { ruta } from '../data/sitio';
-interface Props { b: Bloque; color: string; id: string; proyecto: string }
-const { b, color, id, proyecto } = Astro.props;
+interface Props { b: Bloque; id: string; proyecto: string }
+const { b, id, proyecto } = Astro.props;
 ---
-{b.tipo === 'panorama' && (
-  <figure class="panorama" style={`background:${color}`}>
-    <button type="button" data-grupo="proyecto" aria-label={`Ampliar: ${b.alt}`}><span data-pie={b.alt}><Foto img={b.img} alt={b.alt} sizes="100vw" /></span></button>
-  </figure>
-)}
-
 {b.tipo === 'columnas' && (
-  <figure class:list={['columnas', `n${b.imgs.length}`]}>
-    <div>
-      {b.imgs.map((m) => {
-        const celular = /(^|[/-])cel-/.test(m.img);
-        return (
-          <button type="button" data-grupo="proyecto" aria-label={`Ampliar: ${m.alt}`} class:list={{ celu: celular, suelta: m.fondo }} style={celular || m.fondo ? `background:${m.fondo ?? color}` : undefined}>
-            {celular ? <span class="celular" data-pie={m.alt}><Foto img={m.img} alt={m.alt} sizes="340px" anchos={[420, 780]} /></span> : <span data-pie={m.alt}><Foto img={m.img} alt={m.alt} sizes={b.imgs.length === 3 ? '(max-width:760px) 92vw, 30vw' : '(max-width:760px) 92vw, 46vw'} anchos={[480, 900, 1400]} /></span>}
-          </button>
-        );
-      })}
-    </div>
-    {b.pie && <figcaption>{b.pie}</figcaption>}
-  </figure>
+  <div class="columnas">
+    {b.imgs.map((m) => (
+      <button class="marco" type="button" data-grupo="proyecto" aria-label={`Ampliar: ${m.alt}`}><span data-pie={m.alt}><Foto img={m.img} alt={m.alt} sizes="(max-width:760px) 80vw, 40vw" anchos={[480, 900, 1400]} /></span></button>
+    ))}
+  </div>
 )}
 
 {b.tipo === 'pantallas' && (
-  <section class="pantallas" style={`--fondo:${color}`} data-pantallas aria-labelledby={id}>
+  <section class="pantallas" data-pantallas aria-labelledby={id}>
     <div class="cab"><h2 id={id}>{b.titulo}</h2><p>{b.texto}</p></div>
     <div class="mandos" role="group" aria-label={b.titulo}>
       {b.estados.map((e, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-estado={i}>{e.nombre}</button>)}
     </div>
     <div class="mesa">
-      <div class="pantalla"><div class="capas pc">{b.estados.map((e, i) => <Foto img={e.pc} alt={i === 0 ? `${proyecto} en computadora: ${e.nombre}` : `${proyecto} en computadora: ${e.nombre}`} sizes="(max-width:760px) 92vw, 74vw" class={i === 0 ? 'viva' : ''} />)}</div></div>
+      <div class="pantalla"><div class="capas pc">{b.estados.map((e, i) => <Foto img={e.pc} alt={`${proyecto} en computadora: ${e.nombre}`} sizes="(max-width:760px) 80vw, 64vw" class={i === 0 ? 'viva' : ''} />)}</div></div>
       <div class="celular"><div class="capas cel">{b.estados.map((e, i) => <Foto img={e.cel} alt={`${proyecto} en celular: ${e.nombre}`} sizes="300px" anchos={[420, 780]} class={i === 0 ? 'viva' : ''} />)}</div></div>
     </div>
   </section>
 )}
 
-{b.tipo === 'comparar' && (
-  <section class="comparar" aria-labelledby={id}>
+{b.tipo === 'muestra' && (
+  <section aria-labelledby={id}>
     <div class="cab"><h2 id={id}>{b.titulo}</h2><p>{b.texto}</p></div>
-    <Comparador id={`${id}-c`} antes={b.antes} despues={b.despues} />
-  </section>
-)}
-
-{b.tipo === 'jugar' && (
-  <section class="jugar" style={`--fondo:${color}`} data-jugar aria-labelledby={id}>
-    <div class="lado">
-      <h2 id={id}>{b.titulo}</h2><p>{b.texto}</p>
-      <ul>{b.paginas.map((g, i) => (
-        <li id={g.id}><button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-pagina={ruta('/' + g.archivo)} data-nombre={g.nombre}><b>{g.nombre}</b><span>{g.texto}</span></button></li>
-      ))}</ul>
-      <a class="enlace" href={ruta('/' + b.paginas[0]!.archivo)} target="_blank" rel="noopener" data-completa>Abrir en pantalla completa</a>
-    </div>
-    <div class="celular">
-      <div class="capas">{b.paginas.map((g, i) => <Foto img={g.img} alt={`Pantalla de ${g.nombre}`} sizes="380px" anchos={[420, 780]} class={i === 0 ? 'viva' : ''} />)}</div>
-      <button type="button" class="boton iniciar" data-iniciar>Jugar aquí</button>
-    </div>
-  </section>
-)}
-
-{b.tipo === 'muro' && (
-  <section class="muro" aria-labelledby={id}>
-    <div class="cab"><h2 id={id}>{b.titulo}</h2><p>{b.texto}</p></div>
-    <ul>{b.piezas.map((m) => <li><button type="button" data-grupo="muro" aria-label={`Ampliar: ${m.nombre}`}><span data-pie={m.nombre}><Foto img={m.img} alt={`Diseño ${m.nombre}`} sizes="(max-width:760px) 46vw, 19vw" anchos={[320, 560, 900]} /></span></button></li>)}</ul>
+    <ul>{b.piezas.map((m) => <li><button class="marco" type="button" data-grupo="muestra" aria-label={`Ampliar: ${m.nombre}`}><span data-pie={m.nombre}><Foto img={m.img} alt={`Diseño ${m.nombre}`} sizes="(max-width:760px) 70vw, 24vw" anchos={[320, 474]} /></span></button><p>{m.nombre}</p></li>)}</ul>
   </section>
 )}
 
 <style>
-  figure,section{margin-top:clamp(20px,2.4vw,40px)}
-  figure:first-child,section:first-child{margin-top:0}
-  :where(button:not(.boton)){border:0;background:none;padding:0;display:block;width:100%;text-align:left}
-  h2{color:var(--vino);font-size:clamp(2.2rem,4.8vw,5.4rem)}
+  section,.columnas{padding:clamp(56px,7vw,112px) var(--margen) 0}
+  button{border:0;background:none;padding:0;display:block;width:100%;text-align:left}
+  h2{color:var(--vino);font-size:clamp(2.1rem,4.2vw,4.6rem)}
   .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 40px}
   .cab p{max-width:42ch}
-  .panorama button,.panorama span{display:block}
-  .panorama :global(img){width:100%}
-  .panorama button:focus-visible,.columnas button:focus-visible,.muro button:focus-visible{outline:4px solid var(--vino);outline-offset:-4px}
+  .marco{background:var(--arena);border-radius:clamp(14px,1.8vw,30px);overflow:hidden}
+  .marco:focus-visible{outline:4px solid var(--vino);outline-offset:3px}
+  .marco span{display:grid;place-items:center;height:100%;padding:9%}
+  .marco :global(img){width:100%;height:100%;object-fit:contain;transition:transform .8s var(--salida)}
 
-  .columnas{padding:0 var(--margen)}
-  .columnas>div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,36px)}
-  .columnas.n3>div{grid-template-columns:repeat(3,1fr)}
-  .columnas button{border-radius:clamp(12px,1.6vw,28px);overflow:hidden;height:100%}
-  .columnas button>span:not(.celular),.columnas button>span:not(.celular) :global(img){display:block;width:100%;height:100%;object-fit:cover}
-  .columnas .celu{display:grid;place-items:center;padding:clamp(24px,4vw,64px) 0;overflow:hidden}
-  .celu .celular{--w:clamp(210px,23vw,350px)}
-  .n3 .celu .celular{--w:clamp(180px,20vw,300px)}
-  .columnas .suelta{padding:clamp(24px,3vw,52px)}
-  .columnas .suelta>span,.columnas .suelta>span:not(.celular) :global(img){object-fit:contain}
-  figcaption{margin-top:16px;font:400 18px/1.4 var(--maquina)}
+  .columnas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,52px)}
+  .columnas .marco{aspect-ratio:16/11}
+  .columnas .marco :global(img){min-height:0}
 
-  .pantallas,.jugar{padding:clamp(56px,8vw,130px) var(--margen);background:var(--choco) var(--grano);background-size:180px;color:var(--crema)}
-  .pantallas h2,.jugar h2{color:var(--crema)}
-  .mandos{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(22px,3vw,44px) 0 clamp(20px,2.6vw,38px)}
-  .mandos button{width:auto;min-height:48px;padding:0 24px;border:2px solid #f5ebdd80;border-radius:99px;font:500 17px var(--etiqueta);transition:background-color .25s,color .25s,border-color .25s}
-  .mandos button[aria-pressed=true]{background:var(--rosa);border-color:var(--rosa);color:var(--choco)}
-  .mesa{position:relative;padding:0 0 clamp(20px,3vw,50px)}
-  .mesa .pantalla{width:86%}
-  .mesa .celular{--w:clamp(150px,19.5vw,330px);position:absolute;right:0;bottom:0}
+  .mandos{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(20px,2.4vw,36px) 0}
+  .mandos button{width:auto;min-height:48px;padding:0 24px;border:2px solid #581c2d66;border-radius:99px;font:500 17px var(--etiqueta);transition:background-color .25s,color .25s,border-color .25s}
+  .mandos button[aria-pressed=true]{background:var(--vino);border-color:var(--vino);color:var(--crema)}
+  .mesa{display:flex;align-items:flex-end;justify-content:center;padding:clamp(20px,4.4vw,72px) clamp(14px,4vw,64px);background:var(--arena);border-radius:clamp(14px,1.8vw,30px)}
+  .mesa .pantalla{flex:0 1 1040px;margin-bottom:clamp(8px,1.6vw,28px)}
+  .mesa .celular{--w:clamp(78px,15.5vw,250px);flex:none;margin-left:-3.5%}
   .capas{position:relative}
   .pc{aspect-ratio:2160/1350}
   .capas :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .55s}
   .capas :global(img.viva){opacity:1}
   .celular .capas{height:100%;border-radius:calc(var(--w)*.126);overflow:hidden}
 
-  .comparar{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:clamp(56px,8vw,130px) var(--margen)}
-  .comparar .cab{display:block}
-  .comparar .cab p{margin-top:22px;font-size:1.12em}
-
-  .jugar{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,6vw,110px);align-items:center}
-  .jugar .lado>p{margin-top:16px;font-size:1.1em}
-  .jugar ul{margin:clamp(20px,2.6vw,40px) 0 16px}
-  .jugar li{border-top:1px solid #f5ebdd59;scroll-margin-top:120px}
-  .jugar li:last-child{border-bottom:1px solid #f5ebdd59}
-  .jugar li button{padding:18px 0 16px;transition:color .25s,padding .45s var(--salida)}
-  .jugar li b{display:block;font:800 clamp(1.45rem,2.3vw,2.5rem)/1.1 var(--titulo);letter-spacing:-.02em}
-  .jugar li span{display:block;margin-top:6px;font-size:17px;line-height:1.4}
-  .jugar li button[aria-pressed=true]{color:var(--rosa);padding-left:18px}
-  .jugar>.celular{--w:clamp(270px,27vw,390px);position:relative;margin:auto}
-  .jugar iframe{position:absolute;inset:calc(var(--w)*.026);width:calc(100% - var(--w)*.052);height:calc(100% - var(--w)*.052)}
-  .iniciar{position:absolute;left:50%;bottom:7%;width:max-content;transform:translateX(-50%);display:flex;box-shadow:0 8px 22px #281b2180}
-
-  .muro{padding:clamp(56px,8vw,130px) var(--margen) 0}
-  .muro ul{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,.8vw,14px);margin-top:clamp(24px,3vw,48px)}
-  .muro button{overflow:hidden}
-  .muro :global(img){width:100%;transition:transform .8s var(--salida)}
-  @media (hover:hover){.muro button:hover :global(img),.columnas button:hover :global(img){transform:scale(1.035)}.columnas :global(img){transition:transform .9s var(--salida)}.mandos button:hover{border-color:var(--rosa)}.jugar li button:hover{color:var(--rosa)}}
-  @media (max-width:900px){.jugar,.comparar{grid-template-columns:1fr}}
+  ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,52px);margin-top:clamp(24px,3vw,48px)}
+  li .marco{aspect-ratio:1}
+  li p{margin-top:12px;font:400 18px/1.3 var(--maquina)}
+  @media (hover:hover){.marco:hover :global(img){transform:scale(1.035)}.mandos button:hover{border-color:var(--vino)}}
   @media (max-width:760px){
-    .columnas>div,.columnas.n3>div{grid-template-columns:1fr}
-    .muro ul{grid-template-columns:1fr 1fr}
-    .mesa .pantalla{width:100%}
-    .mesa .celular{position:relative;--w:min(64vw,270px);margin:-34px 0 0 auto}
+    .columnas{grid-template-columns:1fr}
+    ul{grid-template-columns:1fr 1fr}
+    li:first-child{grid-column:1/-1}li:first-child .marco{aspect-ratio:5/4}
     .mandos{gap:8px}.mandos button{padding:0 17px;font-size:16px}
+    /* En celular manda la pantalla de celular */
+    .mesa{display:grid;justify-items:center;gap:22px;padding:24px 16px}
+    .mesa .pantalla{width:100%;margin:0}
+    .mesa .celular{--w:min(56vw,230px);margin:0}
   }
 </style>

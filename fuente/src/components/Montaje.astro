@@ -1,0 +1,32 @@
+---
+/** El mismo marco para todos los proyectos: fondo arena, computadora y celular (o una app, o piezas impresas). */
+import Foto from './Foto.astro';
+import type { Proyecto } from '../data/proyectos';
+interface Props { portada: Proyecto['portada']; ancho?: boolean; decorativo?: boolean; urgente?: boolean | 'luego'; sizes?: string }
+const { portada, ancho = false, decorativo = false, urgente = false, sizes = '(max-width:760px) 72vw, 40vw' } = Astro.props;
+const alt = decorativo ? '' : portada.alt;
+---
+<div class:list={['montaje', { ancho }]}>
+  <div class="equipo" data-equipo>
+    {'pc' in portada ? (
+      <Fragment>
+        <div class="pantalla"><Foto img={portada.pc} alt={alt} sizes={sizes} anchos={[420, 760, 1200, 1800]} urgente={urgente} /></div>
+        <div class="celular"><Foto img={portada.cel} alt="" sizes="(max-width:760px) 22vw, 14vw" anchos={[220, 420, 780]} urgente={urgente} /></div>
+      </Fragment>
+    ) : 'app' in portada ? (
+      <div class="celular sola"><Foto img={portada.app} alt={alt} sizes="(max-width:760px) 34vw, 22vw" anchos={[280, 480, 700]} urgente={urgente} /></div>
+    ) : portada.piezas.map((p, i) => <div class="pieza"><Foto img={p} alt={i ? '' : alt} sizes="(max-width:760px) 44vw, 24vw" anchos={[320, 560, 900]} urgente={urgente} /></div>)}
+  </div>
+</div>
+<style>
+  .montaje{container-type:size;aspect-ratio:16/10;background:var(--arena);border-radius:clamp(14px,1.8vw,30px);overflow:hidden;display:grid;place-items:center}
+  .ancho{aspect-ratio:2.1/1}
+  .equipo{--u:min(1cqh,.68cqw);display:flex;align-items:flex-end;justify-content:center}
+  .equipo .pantalla{width:calc(var(--u)*116);margin-bottom:calc(var(--u)*5)}
+  .equipo .celular{--w:calc(var(--u)*31);flex:none;margin-left:calc(var(--u)*-17)}
+  .equipo .sola{--w:calc(var(--u)*39);margin:0}
+  .pieza{height:calc(var(--u)*82);box-shadow:0 1px 2px #281b2130,0 12px 30px #281b2126}
+  .pieza+.pieza{margin-left:calc(var(--u)*9)}
+  .pieza :global(img){height:100%;width:auto;max-width:none}
+  @media (max-width:760px){.montaje{aspect-ratio:5/4}}
+</style>

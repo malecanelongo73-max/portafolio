@@ -1,9 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import { imagen } from '../data/imagenes';
-interface Props { img: string; alt: string; sizes: string; anchos?: number[]; urgente?: boolean; class?: string }
+interface Props { img: string; alt: string; sizes: string; anchos?: number[]; /** true: lo primero que se ve. 'luego': se descarga desde el inicio, pero sin estorbar. */ urgente?: boolean | 'luego'; class?: string }
 const { img, alt, sizes, anchos = [420, 760, 1200, 1800], urgente = false } = Astro.props;
 const src = imagen(img);
 const widths = [...new Set([...anchos.filter((a) => a < src.width), Math.min(src.width, Math.max(...anchos))])];
 ---
-<Image src={src} alt={alt} widths={widths} sizes={sizes} quality={80} loading={urgente ? 'eager' : 'lazy'} decoding="async" fetchpriority={urgente ? 'high' : 'auto'} class={Astro.props.class} draggable="false" />
+<Image src={src} alt={alt} widths={widths} sizes={sizes} quality={80} loading={urgente ? 'eager' : 'lazy'} decoding="async" fetchpriority={urgente === true ? 'high' : urgente ? 'low' : 'auto'} class={Astro.props.class} draggable="false" />

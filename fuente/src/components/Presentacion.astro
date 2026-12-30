@@ -4,17 +4,10 @@ import Palabras from './Palabras.astro';
 <section class="presentacion papel f-crema" aria-label="Qué es MALDINOVAA">
   <p class="dicho" data-dicho>
     <Palabras texto="MALDINOVAA es el espacio donde las ideas toman forma." />{' '}
-    <span class="tira" aria-hidden="true">Páginas web</span>
     <Palabras texto="Diseño, contenido y experiencias digitales para negocios que quieren destacar." />
-    <span class="tira dos" aria-hidden="true">Hecho en Oaxaca</span>
-    <span class="tira tres" aria-hidden="true">Español e inglés</span>
   </p>
 </section>
 <style>
-  .presentacion{z-index:4;padding:clamp(120px,22vh,260px) var(--margen)}
+  .presentacion{z-index:4;padding:clamp(104px,18vh,210px) var(--margen) clamp(72px,12vh,140px)}
   .dicho{position:relative;max-width:21em;margin:auto;text-align:center;font:400 clamp(1.62rem,4.5vw,5.1rem)/1.16 var(--maquina);text-transform:uppercase;letter-spacing:-.035em}
-  .tira{position:absolute;left:-3%;top:-1.5em;padding:.5em 1.1em .38em;border-radius:99px;background:var(--rosa);font:400 clamp(15px,1.5vw,23px)/1 var(--maquina);letter-spacing:0;text-transform:none;transform:rotate(-7deg);white-space:nowrap}
-  .dos{left:auto;right:3%;top:auto;bottom:-1.3em;transform:rotate(6deg)}
-  .tres{left:4%;top:auto;bottom:-1.9em;transform:rotate(4deg);background:var(--borgona);color:var(--crema)}
-  @media (max-width:760px){.tira{left:0;top:-2.6em}.dos{right:0;left:auto;top:auto;bottom:-2.6em}.tres{left:0;top:auto;bottom:-4.4em}}
 </style>

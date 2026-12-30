@@ -11,7 +11,7 @@ Portafolio de Malek Mendoza: diseño y desarrollo web para negocios, desde Oaxac
 
 | Para cambiar | Archivo |
 |---|---|
-| Proyectos, galería y barajas | `fuente/src/data/proyectos.ts` |
+| Proyectos | `fuente/src/data/proyectos.ts` |
 | Servicios, beneficios y forma de trabajo | `fuente/src/data/servicios.ts` |
 | Teléfono, correo, horario y mensajes de WhatsApp | `fuente/src/data/sitio.ts` |
 | Colores y letras | `fuente/src/styles/global.css` |
@@ -19,16 +19,13 @@ Portafolio de Malek Mendoza: diseño y desarrollo web para negocios, desde Oaxac
 ## Agregar un proyecto
 
 1. Crea una carpeta en `fuente/src/img/`, por ejemplo `fuente/src/img/cafeteria/`, y pon ahí las imágenes en JPG, PNG o WebP. El sitio las reduce solo.
-2. Abre `fuente/src/data/proyectos.ts`, copia un bloque de `proyectos` y cambia sus textos. Las imágenes se escriben sin extensión: `cafeteria/portada`.
-3. Para que salga en las filas del inicio, agrega una línea en `galeria`:
+2. Abre `fuente/src/data/proyectos.ts`, copia un bloque de `proyectos` y cambia sus textos. Las imágenes se escriben sin extensión: `cafeteria/pc-portada`.
 
-   ```ts
-   { va: 'cafeteria', img: 'cafeteria/portada' },
-   ```
+La portada pide una captura de computadora (`pc`, 1800 × 1125) y una de celular (`cel`, 780 × 1688). Si es una app, usa `app` con una sola captura de celular. Si son piezas impresas, usa `piezas` con una o dos imágenes. Todas salen en el mismo marco, así que no hace falta preparar fondos ni maquetas.
 
-La página del proyecto, el botón de siguiente, el mapa del sitio y la vista previa de WhatsApp se crean solos. Si falta una imagen, la compilación se detiene y dice cuál.
+Los proyectos aparecen en el orden del archivo, y el primero sale más grande. La página del proyecto, el botón de siguiente, el mapa del sitio y la vista previa de WhatsApp se crean solos. Si falta una imagen, la compilación se detiene y dice cuál.
 
-Las capturas de celular se nombran `cel-…` para que salgan dentro de un teléfono.
+Conviene no pasar de siete. Para meter uno nuevo, saca otro.
 
 ## Ver y publicar
 

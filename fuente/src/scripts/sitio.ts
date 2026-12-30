@@ -2,7 +2,6 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { portada } from './portada';
-import { galeria } from './galeria';
 import { visor } from './visor';
 import { contacto } from './contacto';
 import { proyecto } from './proyecto';
@@ -43,7 +42,6 @@ for (const b of pausas) b.addEventListener('click', () => {
 const enPausa = () => pausado;
 
 portada({ quieto, enPausa });
-galeria({ quieto, enPausa, velocidad: () => lenis?.velocity ?? 0 });
 visor(fijar);
 contacto(fijar);
 proyecto();
@@ -66,17 +64,12 @@ if (!quieto) {
   if (dicho) {
     const tl = gsap.timeline({ scrollTrigger: { trigger: dicho, start: 'top 78%', end: 'bottom 62%', scrub: 0.4 } });
     tl.from(todos('.palabra', dicho), { opacity: 0.13, stagger: 0.12, duration: 0.2, ease: 'none' });
-    for (const t of todos('.tira', dicho)) gsap.from(t, { scale: 0, rotate: -40, duration: 0.7, ease: 'back.out(1.8)', scrollTrigger: { trigger: t, start: 'top 82%' } });
   }
   /* El personaje entra caminando */
   const figura = document.querySelector('[data-figura] svg');
   if (figura) gsap.from(figura, { xPercent: -45, rotate: -14, ease: 'none', scrollTrigger: { trigger: figura, start: 'top 95%', end: 'top 35%', scrub: 0.6 } });
-  /* Las barajas se acomodan al llegar */
-  const barajas = document.querySelector('#redes ul');
-  if (barajas) gsap.from(todos('.pila', barajas), { y: 130, rotate: (i: number) => (i % 2 ? 12 : -12), duration: 1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: barajas, start: 'top 88%' } });
-  /* La portada de cada proyecto se asoma */
-  const pp = document.querySelector('.portada-p img');
-  if (pp) gsap.fromTo(pp, { scale: 1.09 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: pp, start: 'top bottom', end: 'bottom 70%', scrub: true } });
+  /* Cada proyecto se asoma una sola vez */
+  for (const m of todos('.montaje [data-equipo]')) gsap.from(m, { y: 46, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: m, start: 'top 96%', once: true } });
 }
 
 /* Botones que siguen un poco al ratón */

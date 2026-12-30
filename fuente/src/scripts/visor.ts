@@ -2,7 +2,7 @@
 export function visor(fijar: (si: boolean) => void) {
   const d = document.getElementById('visor') as HTMLDialogElement | null;
   if (!d) return;
-  const foto = d.querySelector<HTMLImageElement>('[data-foto]')!, pie = d.querySelector('[data-pie]')!, cuenta = d.querySelector('[data-cuenta]')!, ir = d.querySelector<HTMLAnchorElement>('[data-ir]')!;
+  const foto = d.querySelector<HTMLImageElement>('[data-foto]')!, pie = d.querySelector('[data-pie]')!, cuenta = d.querySelector('[data-cuenta]')!;
   let lista: { src: string; pie: string }[] = [], i = 0;
 
   const grande = (img: HTMLImageElement) => img.srcset.split(',').map((s) => s.trim().split(' ')).sort((a, b) => parseInt(b[1] ?? '0') - parseInt(a[1] ?? '0'))[0]?.[0] || img.src;
@@ -21,8 +21,6 @@ export function visor(fijar: (si: boolean) => void) {
     const piezas = botones.flatMap((x) => [...x.querySelectorAll<HTMLElement>('[data-pie]')]);
     lista = piezas.map((p) => ({ src: grande(p.querySelector('img')!), pie: p.dataset.pie! }));
     i = Math.max(0, piezas.indexOf(b.querySelector<HTMLElement>('[data-pie]')!));
-    ir.hidden = !b.dataset.enlace;
-    if (b.dataset.enlace) ir.href = `${d.dataset.base}${b.dataset.enlace}/`;
     for (const m of d.querySelectorAll<HTMLElement>('[data-mueve]')) m.hidden = lista.length < 2;
     pinta(); d.showModal(); fijar(true);
   });
