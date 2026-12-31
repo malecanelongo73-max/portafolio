@@ -40,13 +40,34 @@ proyecto();
 
 /* Comparador antes y después */
 for (const c of todos('[data-comparador]')) {
-  const r = c.querySelector<HTMLInputElement>('input')!;
-  const pinta = () => c.style.setProperty('--c', `${r.value}%`);
-  r.addEventListener('input', pinta);
+  const r = c.querySelector<HTMLInputElement>('input')!, marco = c.querySelector<HTMLElement>('.celular')!;
+  const pon = (v: number) => { r.value = String(v); c.style.setProperty('--c', `${r.value}%`); };
+  let muestra: gsap.core.Tween | undefined, usado = false, toma: { id: number; x: number; movio: boolean } | null = null;
+  const usa = () => { usado = true; muestra?.kill(); };
+  const sigue = (e: PointerEvent) => { const m = marco.firstElementChild!.getBoundingClientRect(); usa(); pon(((e.clientX - m.left) / m.width) * 100); };
+
+  r.addEventListener('input', () => { usa(); pon(+r.value); });
+  marco.addEventListener('pointerdown', (e) => {
+    if (e.button || !e.isPrimary) return;
+    toma = { id: e.pointerId, x: e.clientX, movio: false };
+  });
+  marco.addEventListener('pointermove', (e) => {
+    if (toma?.id !== e.pointerId) return;
+    if (!toma.movio) {
+      if (Math.abs(e.clientX - toma.x) < 4) return;
+      toma.movio = true;
+      marco.setPointerCapture(e.pointerId);
+    }
+    sigue(e);
+  });
+  /* Un toque sin arrastrar también lleva la línea a ese punto */
+  marco.addEventListener('pointerup', (e) => { if (toma?.id === e.pointerId) { sigue(e); toma = null; } });
+  marco.addEventListener('pointercancel', () => { toma = null; });
+
   if (!quieto) ScrollTrigger.create({ trigger: c, start: 'top 60%', once: true, onEnter: () => {
+    if (usado) return;
     const o = { v: 92 };
-    const t = gsap.to(o, { v: 48, duration: 1.5, ease: 'power3.inOut', onUpdate: () => { r.value = String(o.v); pinta(); } });
-    r.addEventListener('pointerdown', () => t.kill(), { once: true });
+    muestra = gsap.to(o, { v: 48, duration: 1.5, ease: 'power3.inOut', onUpdate: () => pon(o.v) });
   } });
 }
 
