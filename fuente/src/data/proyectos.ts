@@ -2,7 +2,7 @@
  * ARCHIVO CENTRAL DE PROYECTOS
  * ----------------------------
  * Para agregar uno: copia un bloque, cambia los textos y pon sus imágenes en
- * src/img/<carpeta>/. Su página, su lugar en el inicio, el botón de "siguiente"
+ * src/img/<carpeta>/, más dos carteles en src/img/carrete/. Su página, su lugar en el inicio, el botón de "siguiente"
  * y la vista previa de WhatsApp se crean solos. Los pasos están en el README.
  *
  * Reglas: no inventar clientes ni resultados. Una propuesta sin contratar se marca

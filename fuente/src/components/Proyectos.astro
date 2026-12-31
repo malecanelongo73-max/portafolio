@@ -3,7 +3,7 @@ import Montaje from './Montaje.astro';
 import { proyectos } from '../data/proyectos';
 import { ruta } from '../data/sitio';
 ---
-<section class="proyectos papel f-crema" id="proyectos" aria-labelledby="t-proyectos">
+<section class="proyectos onda papel f-vino" id="proyectos" aria-labelledby="t-proyectos">
   <h2 id="t-proyectos">Proyectos</h2>
   <ul>
     {proyectos.map((p, i) => (
@@ -18,17 +18,19 @@ import { ruta } from '../data/sitio';
 </section>
 <style>
   .proyectos{padding:clamp(92px,12vh,124px) var(--margen) clamp(90px,14vh,170px)}
-  h2{color:var(--vino);margin-bottom:clamp(20px,2.6vw,44px)}
+  h2{color:var(--rosa);margin-bottom:clamp(20px,2.6vw,44px)}
   ul{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.7vw,30px)}
   li{display:grid}
   a{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-radius:clamp(26px,3.2vw,60px);background:var(--f);color:var(--t);text-decoration:none;isolation:isolate}
+  /* La tarjeta vino se perdería sobre el fondo vino */
+  .k-vino{--f:var(--choco);--p:#3b2830}
   .pie{position:relative;z-index:1;display:block;padding:clamp(26px,2.9vw,54px) clamp(24px,2.9vw,54px) 0}
   .pie b{display:block;font:400 clamp(2.7rem,5vw,5.6rem)/.96 var(--titulo);max-width:7em}
   .pie>span{display:block;margin-top:.75em;font-weight:500;font-size:clamp(17px,1.2vw,20px);line-height:1.4}
-  a :global(.montaje){width:100%;aspect-ratio:16/11}
+  a :global(.montaje){--r:1.4545;width:100%}
   a :global(.equipo){transition:scale .9s var(--salida),translate .9s var(--salida)}
   /* Las apps se asoman desde abajo */
-  a :global(.montaje.app){place-items:start center}
+  a :global(.app .equipo){align-items:flex-start}
   a :global(.equipo .celular.sola){--w:calc(var(--u)*60);margin-top:calc(var(--u)*9)}
 
   /* El primero va a lo ancho, con el nombre a un lado */
@@ -37,8 +39,8 @@ import { ruta } from '../data/sitio';
     li:first-child a{flex-direction:row;align-items:stretch}
     li:first-child .pie{flex:0 0 34%;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:clamp(26px,2.9vw,54px)}
     li:first-child b{font-size:clamp(3.4rem,8.6vw,10rem);line-height:.92}
-    li:first-child :global(.montaje){aspect-ratio:1.42/1}
+    li:first-child :global(.montaje){--r:1.42}
   }
   @media (hover:hover){a:hover :global(.equipo){scale:1.035;translate:0 -1%}a:hover :global(.flor){rotate:36deg}}
-  @media (max-width:760px){ul{grid-template-columns:1fr}.pie b{font-size:clamp(2.7rem,13.4vw,4.6rem)}a :global(.montaje){aspect-ratio:1/.92}}
+  @media (max-width:760px){ul{grid-template-columns:1fr}.pie b{font-size:clamp(2.7rem,13.4vw,4.6rem)}a :global(.montaje){--r:1.087}}
 </style>

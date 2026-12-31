@@ -1,52 +1,45 @@
 ---
-import Flor from './Flor.astro';
-import Personaje from './Personaje.astro';
+import Carrete from './Carrete.astro';
 import { sitio, whatsapp } from '../data/sitio';
 ---
 <section class="portada f-vino" id="inicio" aria-labelledby="titular">
   <h1 id="titular" data-letras>{sitio.oficio.replace(/\.$/, '')}</h1>
-  <div class="centro" aria-hidden="true">
-    <div class="gira" data-gira><Flor anillos={['var(--borgona)', 'var(--vino)', 'var(--borgona)', 'var(--rosa)', 'var(--crema)']} paso={13.5} /></div>
-    <div class="quien" data-quien><Personaje relleno="var(--rosa)" /></div>
-  </div>
+  <Carrete />
   <div class="dice">
     <p class="nombre">{sitio.persona}</p>
     <p>{sitio.bajada}</p>
   </div>
   <div class="botones">
     <a class="boton principal" href={whatsapp()} data-contacto data-iman>Solicitar una propuesta</a>
-    <a class="boton linea" href="#proyectos">Ver mis proyectos</a>
     <a class="enlace" href={whatsapp()} target="_blank" rel="noopener">Hablemos por WhatsApp</a>
   </div>
 </section>
 <style>
-  .portada{position:relative;min-height:max(100svh,640px);overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,37vh) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 clamp(20px,3vw,60px);padding:clamp(92px,13.5vh,150px) var(--margen) calc(clamp(30px,5vh,60px) + 3.2vw)}
-  h1{grid-column:1/-1;position:relative;z-index:3;justify-self:center;text-align:center;font-size:min(10.2vw,17.4vh);line-height:.98;color:var(--rosa);max-width:8.8em}
-  .centro{position:absolute;left:50%;bottom:0;width:min(98vh,72vw);aspect-ratio:1;transform:translate(-50%,33%)}
-  .gira,.gira :global(svg){width:100%;height:100%}
-  .quien{position:absolute;left:27%;top:13.5%;width:46%;color:var(--choco)}
-  .quien :global(svg){width:100%;overflow:visible}
-  .quien :global(.destellos){color:var(--crema)}
-  .quien :global(.destellos path:nth-child(n+4)){fill:var(--vino)}
-  .dice,.botones{position:relative;z-index:3;align-self:end}
-  .dice{grid-column:1;max-width:21em}
-  .nombre{font:400 clamp(1.6rem,2.1vw,2.5rem)/1 var(--titulo);color:var(--rosa);margin-bottom:.45em}
-  .botones{grid-column:3;display:grid;justify-items:stretch;justify-self:end;gap:12px;width:min(100%,310px);text-align:center}
+  .portada{--w:min(18.5vw,28.5vh);position:relative;min-height:max(100vh,620px);min-height:max(100svh,620px);overflow:hidden;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24vw) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:0 clamp(20px,3vw,60px);padding:clamp(84px,10.8vh,132px) var(--margen) calc(clamp(16px,2.4vh,36px) + 3.2vw)}
+  h1{grid-column:1/-1;position:relative;z-index:3;justify-self:center;text-align:center;font-size:min(5.8vw,9.6vh);line-height:.98;color:var(--rosa);max-width:14em;pointer-events:none}
+  .portada :global(.carrete){grid-column:1/-1;align-self:center;margin:0 calc(var(--margen)*-1)}
+  .portada :global(.rotulo){grid-column:2;grid-row:3;align-self:end}
+  .dice,.botones{position:relative;z-index:3;align-self:end;grid-row:3}
+  .dice{grid-column:1;max-width:25em}
+  .dice p:last-child{font-size:clamp(16px,1.2vw,19px);line-height:1.45}
+  .nombre{font:400 clamp(1.5rem,1.9vw,2.2rem)/1 var(--titulo);color:var(--rosa);margin-bottom:.45em}
+  .botones{grid-column:3;display:grid;justify-items:stretch;justify-self:end;gap:8px;width:min(100%,290px);text-align:center}
   .botones .enlace{padding:8px 0}
 
-  @media (max-width:1260px){.centro{width:min(98vh,54vw)}}
   /* Pantallas bajas, como un celular acostado */
-  @media (min-width:761px) and (max-height:600px){.portada{min-height:540px}h1{font-size:min(9vw,94px)}.centro{width:min(520px,46vw)}}
-  /* Verticales: todo en una columna */
+  @media (min-width:761px) and (max-height:600px){.portada{--w:min(17vw,168px)}h1{font-size:min(5.6vw,58px)}}
+  /* Verticales: todo en una columna, con el carrete y el botón en la primera pantalla */
   @media (max-width:760px),(max-aspect-ratio:1/1){
-    .portada{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(88px,12.5svh,116px) 20px calc(clamp(24px,4svh,48px) + 20px)}
-    h1{font-size:min(13.3vw,12svh);max-width:6.8em}
-    .centro{position:relative;left:auto;bottom:auto;transform:none;flex:1 0 clamp(164px,27svh,460px);width:100%;aspect-ratio:auto;margin:10px 0 0;z-index:1;container-type:size}
-    .gira{position:absolute;left:50%;top:50%;width:158cqh;height:158cqh;margin:-79cqh 0 0 -79cqh}
-    .quien{inset:0;margin:auto;width:97.7cqh;height:96cqh}
-    .dice{max-width:33em;margin-top:clamp(18px,3svh,34px);align-self:auto}
+    .portada{--w:clamp(122px,min(47vw,27vh),400px);display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(80px,11.5vh,120px) 20px calc(34px + 3.2vw)}
+    h1{font-size:min(12.6vw,8vh);max-width:7.4em}
+    .portada :global(.carrete){align-self:stretch;margin:0 -20px}
+    .portada :global(.rotulo){width:100%;max-width:560px;align-self:center}
+    .botones{order:1;width:min(100%,420px);justify-self:auto;align-self:auto;margin-top:clamp(12px,2vh,24px);gap:4px}
+    .dice{order:2;max-width:33em;align-self:auto;margin-top:clamp(18px,3vh,34px)}
     .dice p:last-child{font-size:17px;line-height:1.42}
     .nombre{margin-bottom:.35em}
-    .botones{width:min(100%,420px);justify-self:auto;align-self:auto;margin-top:16px;gap:10px}
+  }
+  @supports (height:1svh){
+    @media (max-width:760px),(max-aspect-ratio:1/1){.portada{--w:clamp(122px,min(47vw,27svh),400px)}h1{font-size:min(12.6vw,8svh)}}
   }
 </style>

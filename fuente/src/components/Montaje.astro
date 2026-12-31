@@ -21,17 +21,19 @@ const alt = decorativo ? '' : portada.alt;
   </div>
 </div>
 <style>
-  .montaje{container-type:size;position:relative;aspect-ratio:16/10;display:grid;place-items:center}
-  .ancho{aspect-ratio:2.1/1}
-  .montaje :global(.flor){position:absolute;left:50%;top:50%;width:auto;height:138cqh;max-width:none;translate:-50% -50%;transition:rotate 1.4s var(--salida)}
-  .equipo{--u:min(1cqh,.68cqw);position:relative;display:flex;align-items:flex-end;justify-content:center}
+  /* --r es la proporción (ancho entre alto). Todo se mide contra el ancho: medir contra el alto (cqh)
+     hacía que en iPhone la tarjeta y el celular se agrandaran uno al otro sin parar. */
+  .montaje{--r:1.6;container-type:inline-size;position:relative;aspect-ratio:var(--r);min-height:0;min-width:0;display:grid;place-items:center}
+  .ancho{--r:2.1}
+  .montaje :global(.flor){position:absolute;left:50%;top:50%;width:calc(138cqw/var(--r));height:calc(138cqw/var(--r));max-width:none;translate:-50% -50%;transition:rotate 1.4s var(--salida)}
+  .equipo{--alto:calc(1cqw/var(--r));--u:min(var(--alto),.68cqw);position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
   .equipo .pantalla{width:calc(var(--u)*116);margin-bottom:calc(var(--u)*5)}
-  .equipo .celular{--w:calc(var(--u)*31);flex:none;margin-left:calc(var(--u)*-17)}
-  .equipo .sola{--w:calc(var(--u)*41);margin:0}
-  .app .equipo{--u:1cqh}
-  .app.ancho{aspect-ratio:1.75/1}
+  .equipo .celular{--w:calc(var(--u)*31);flex:none;align-self:center;margin:calc(var(--u)*10) 0 0 calc(var(--u)*-17)}
+  .equipo .sola{--w:calc(var(--u)*41);margin:0;align-self:auto}
+  .app .equipo{--u:var(--alto)}
+  .app.ancho{--r:1.75}
   .pieza{height:calc(var(--u)*84);box-shadow:0 1px 2px #281b2130,0 12px 30px #281b2133}
   .pieza+.pieza{margin-left:calc(var(--u)*9)}
   .pieza :global(img){height:100%;width:auto;max-width:none}
-  @media (max-width:760px){.montaje{aspect-ratio:5/4}.app,.app.ancho{aspect-ratio:1/1.12}}
+  @media (max-width:760px){.montaje{--r:1.25}.app,.app.ancho{--r:.893}}
 </style>

@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { portada } from './portada';
+import { carrete } from './carrete';
 import { visor } from './visor';
 import { contacto } from './contacto';
 import { proyecto } from './proyecto';
@@ -32,6 +33,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && barra?.c
 document.addEventListener('pointerdown', (e) => { if (barra && !barra.contains(e.target as Node)) menu(false); });
 
 portada({ quieto, raton });
+carrete({ quieto, raton });
 visor(fijar);
 contacto(fijar);
 proyecto();

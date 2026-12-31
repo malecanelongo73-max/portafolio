@@ -15,12 +15,14 @@ Portafolio de Malek Mendoza: diseño y desarrollo web para negocios, desde Oaxac
 | Servicios, beneficios y forma de trabajo | `fuente/src/data/servicios.ts` |
 | Teléfono, correo, horario y mensajes de WhatsApp | `fuente/src/data/sitio.ts` |
 | Colores | `fuente/src/styles/global.css` |
+| Carrete de la portada | `fuente/src/components/Carrete.astro` y `fuente/herramientas/carteles.mjs` |
 | Letra de los títulos | `fuente/herramientas/letra.mjs` |
 
 ## Agregar un proyecto
 
 1. Crea una carpeta en `fuente/src/img/`, por ejemplo `fuente/src/img/cafeteria/`, y pon ahí las imágenes en JPG, PNG o WebP. El sitio las reduce solo.
 2. Abre `fuente/src/data/proyectos.ts`, copia un bloque de `proyectos` y cambia sus textos. Las imágenes se escriben sin extensión: `cafeteria/pc-portada`.
+3. Para el carrete de la portada hacen falta dos carteles verticales de 720 × 960: `fuente/src/img/carrete/<slug>-1.webp` y `<slug>-2.webp`. Se pueden sacar de las mismas capturas: agrega dos renglones en `herramientas/carteles.mjs` y corre `node herramientas/carteles.mjs` desde `fuente/`. El orden en que giran está en `fuente/src/components/Carrete.astro`.
 
 La portada pide una captura de computadora (`pc`, 1800 × 1125) y una de celular (`cel`, 780 × 1688). Si es una app, usa `app` con una sola captura de celular, y pon en la misma carpeta una imagen `compartir` de 1200 × 630 para la vista previa de WhatsApp. Si son piezas impresas, usa `piezas` con una o dos imágenes. Todas se acomodan igual, así que no hace falta preparar fondos ni maquetas. El color del bloque se elige en `color`: rosa, choco, borgona, arena o vino.
 
