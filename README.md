@@ -2,7 +2,9 @@
 
 Portafolio de Malek Mendoza: diseño y desarrollo web para negocios, desde Oaxaca.
 
-**Sitio:** https://malecanelongo73-max.github.io/portafolio/
+**Sitio:** https://maldinovaa.github.io/ y https://malecanelongo73-max.github.io/portafolio/
+
+Son el mismo sitio en dos direcciones. La primera es la de la marca y vive en el repositorio `maldinovaa/maldinovaa.github.io`, que solo guarda el resultado compilado. La segunda ya se mandó a negocios, así que tampoco debe cambiar.
 
 ## Cómo está organizado
 
@@ -50,7 +52,12 @@ npm run publicar
 git add -A ..
 git commit -m "Actualiza el portafolio"
 git push
+git -C ../../03-Portafolio-marca add -A
+git -C ../../03-Portafolio-marca commit -m "Actualiza el portafolio"
+git -C ../../03-Portafolio-marca push
 ```
+
+`npm run publicar` prepara las dos direcciones. Hay que subir las dos para que no queden distintas. La segunda carpeta es una copia de `https://github.com/maldinovaa/maldinovaa.github.io` puesta junto a la de este repositorio, con el nombre `03-Portafolio-marca`.
 
 GitHub tarda uno o dos minutos en mostrar el cambio. La dirección no cambia mientras el repositorio se siga llamando `portafolio`.
 

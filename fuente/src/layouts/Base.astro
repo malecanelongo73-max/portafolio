@@ -13,6 +13,11 @@ interface Props { titulo: string; descripcion: string; og?: string; ogAlt?: stri
 const { titulo, descripcion, og = ruta('/og.jpg'), ogAlt = 'MALDINOVAA, estudio creativo de Malek Mendoza en Oaxaca', intro = false, indexar = true, ld } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const imagenOg = new URL(og, Astro.site).href;
+const cursor = (n: string, resto: string) => {
+  const [uno, dos] = [ruta(`/${n}.png`), ruta(`/${n}@2x.png`)];
+  return `cursor:url(${uno}) ${resto};cursor:image-set(url(${uno}) 1x,url(${dos}) 2x) ${resto}`;
+};
+const cursores = `@media (hover:hover) and (pointer:fine){html{${cursor('cursor', '5 4,auto')}}a,button,label,summary,.temas input{${cursor('cursor-tocar', '5 4,pointer')}}}`;
 ---
 <!doctype html>
 <html lang="es-MX">
@@ -48,6 +53,7 @@ const imagenOg = new URL(og, Astro.site).href;
       } catch {}
     </script>
     {ld && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    <style is:inline set:html={cursores}></style>
   </head>
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -62,8 +68,4 @@ const imagenOg = new URL(og, Astro.site).href;
 </html>
 <style is:global>
   main:focus{outline:0}
-  @media (hover:hover) and (pointer:fine){
-    html{cursor:url(/portafolio/cursor.png) 5 4,auto;cursor:image-set(url(/portafolio/cursor.png) 1x,url(/portafolio/cursor@2x.png) 2x) 5 4,auto}
-    a,button,label,summary,.temas input{cursor:url(/portafolio/cursor-tocar.png) 5 4,pointer;cursor:image-set(url(/portafolio/cursor-tocar.png) 1x,url(/portafolio/cursor-tocar@2x.png) 2x) 5 4,pointer}
-  }
 </style>

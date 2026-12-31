@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "publicar": "npm run build && node publicar.mjs"
+    "build:marca": "node -e \"process.env.SITIO='marca';import('astro').then((a)=>a.build({}))\"",
+    "publicar": "npm run build && npm run build:marca && node publicar.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
